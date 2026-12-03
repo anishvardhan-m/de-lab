@@ -204,23 +204,27 @@ Relevance   - Does the source contain the data the requirement needs?
 Reliability - Is the source official, accurate, complete and up to date?
 
 Data Source Documentation Table
-Source              Data provided             Format     Relevance  Reliability  Access / permission
-------------------  ------------------------  ---------  ---------  -----------  --------------------
-Student Info        student_id, name,         MySQL      High       High         Read-only DB login
+Source              Data provided             Format     Relevance  Reliability
+------------------  ------------------------  ---------  ---------  -----------
+Student Info        student_id, name,         MySQL      High       High
 System (SIS)        branch, semester
-Exam results        marks, pass %, failures,  CSV/Excel  High       High         Exam cell (CoE)
-(subject_summary)   absentees                                                    approval
-Attendance records  classes held / attended   CSV/Excel  High       Medium       HOD approval +
-                                                                                 shared-drive access
-Course information  subject code, name,       CSV        Medium     High         Academic portal
-                    credits                                                      read access
-LMS / feedback      feedback scores           Forms/API  Low        Medium       API key / form
-                                                                                 owner access
+Exam results        marks, pass %, failures,  CSV/Excel  High       High
+(subject_summary)   absentees
+Attendance records  classes held / attended   CSV/Excel  High       Medium
+Course information  subject code, name,       CSV        Medium     High
+                    credits
+LMS / feedback      feedback scores           Forms/API  Low        Medium
 
 Attendance is Medium because many faculty enter it manually; feedback is
 Medium because it is self-reported and often incomplete.
 
-Access: read-only, over the campus network / VPN. Student data is
+Access credentials / permissions required
+- SIS (MySQL)        : read-only database login
+- Exam results       : approval from the exam cell (CoE)
+- Attendance records : HOD approval + shared-drive access
+- Course information : academic portal read access
+- LMS / feedback     : API key or form owner access
+All access is read-only, over the campus network / VPN. Student data is
 confidential and is used only for academic analysis.</pre></div></div></div></section>
 <section id="s5"><div class="head"><h2>Set 5</h2></div><div class="qq" id="s5-q1"><div class="qh"><span class="qn">Question 1</span><span class="tag">Same as Q5</span></div><p class="q">Display subject-wise pass percentage, total failures, and absentees using subject_summary_clean.csv.</p><div class="blk"><div class="bh"><span class="lab">Python</span><button type="button" data-i="8">Copy</button></div><div class="code"><pre id="c8">import pandas as pd
 
@@ -361,7 +365,7 @@ def run_pipeline(source, destination):
         missing = int(df.isnull().sum().sum())
         df = df.fillna(df.mean(numeric_only=True)).fillna(&quot;Unknown&quot;)
         df.columns = df.columns.str.strip().str.lower().str.replace(&quot; &quot;, &quot;_&quot;)
-        logging.info(&quot;TRANSFORM: %d duplicates removed, %d missing values filled&quot;,
+        logging.info(&quot;TRANSFORM: %d duplicates removed, %d missing filled&quot;,
                      before - len(df), missing)
 
         df.to_csv(destination, index=False)
@@ -1045,7 +1049,7 @@ def run_pipeline(source, destination):
         missing = int(df.isnull().sum().sum())
         df = df.fillna(df.mean(numeric_only=True)).fillna(&quot;Unknown&quot;)
         df.columns = df.columns.str.strip().str.lower().str.replace(&quot; &quot;, &quot;_&quot;)
-        logging.info(&quot;TRANSFORM: %d duplicates removed, %d missing values filled&quot;,
+        logging.info(&quot;TRANSFORM: %d duplicates removed, %d missing filled&quot;,
                      before - len(df), missing)
 
         df.to_csv(destination, index=False)
@@ -1284,23 +1288,27 @@ Relevance   - Does the source contain the data the requirement needs?
 Reliability - Is the source official, accurate, complete and up to date?
 
 Data Source Documentation Table
-Source              Data provided             Format     Relevance  Reliability  Access / permission
-------------------  ------------------------  ---------  ---------  -----------  --------------------
-Student Info        student_id, name,         MySQL      High       High         Read-only DB login
+Source              Data provided             Format     Relevance  Reliability
+------------------  ------------------------  ---------  ---------  -----------
+Student Info        student_id, name,         MySQL      High       High
 System (SIS)        branch, semester
-Exam results        marks, pass %, failures,  CSV/Excel  High       High         Exam cell (CoE)
-(subject_summary)   absentees                                                    approval
-Attendance records  classes held / attended   CSV/Excel  High       Medium       HOD approval +
-                                                                                 shared-drive access
-Course information  subject code, name,       CSV        Medium     High         Academic portal
-                    credits                                                      read access
-LMS / feedback      feedback scores           Forms/API  Low        Medium       API key / form
-                                                                                 owner access
+Exam results        marks, pass %, failures,  CSV/Excel  High       High
+(subject_summary)   absentees
+Attendance records  classes held / attended   CSV/Excel  High       Medium
+Course information  subject code, name,       CSV        Medium     High
+                    credits
+LMS / feedback      feedback scores           Forms/API  Low        Medium
 
 Attendance is Medium because many faculty enter it manually; feedback is
 Medium because it is self-reported and often incomplete.
 
-Access: read-only, over the campus network / VPN. Student data is
+Access credentials / permissions required
+- SIS (MySQL)        : read-only database login
+- Exam results       : approval from the exam cell (CoE)
+- Attendance records : HOD approval + shared-drive access
+- Course information : academic portal read access
+- LMS / feedback     : API key or form owner access
+All access is read-only, over the campus network / VPN. Student data is
 confidential and is used only for academic analysis.
 
 
@@ -1498,7 +1506,7 @@ def run_pipeline(source, destination):
         missing = int(df.isnull().sum().sum())
         df = df.fillna(df.mean(numeric_only=True)).fillna(&quot;Unknown&quot;)
         df.columns = df.columns.str.strip().str.lower().str.replace(&quot; &quot;, &quot;_&quot;)
-        logging.info(&quot;TRANSFORM: %d duplicates removed, %d missing values filled&quot;,
+        logging.info(&quot;TRANSFORM: %d duplicates removed, %d missing filled&quot;,
                      before - len(df), missing)
 
         df.to_csv(destination, index=False)
@@ -2448,7 +2456,7 @@ def run_pipeline(source, destination):
         missing = int(df.isnull().sum().sum())
         df = df.fillna(df.mean(numeric_only=True)).fillna(&quot;Unknown&quot;)
         df.columns = df.columns.str.strip().str.lower().str.replace(&quot; &quot;, &quot;_&quot;)
-        logging.info(&quot;TRANSFORM: %d duplicates removed, %d missing values filled&quot;,
+        logging.info(&quot;TRANSFORM: %d duplicates removed, %d missing filled&quot;,
                      before - len(df), missing)
 
         df.to_csv(destination, index=False)
