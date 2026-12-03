@@ -1,0 +1,1403 @@
+# ============================== SET 1 ==============================
+
+# ----- Question 1  [Same as Q1] -----
+# Load a CSV dataset using Pandas. Display its shape, column names, data
+# types, missing values, and duplicate count. Generate and save a
+# ydata-profiling HTML report.
+
+# --- Python ---
+!pip install -q ydata-profiling
+
+import pandas as pd
+from ydata_profiling import ProfileReport
+
+df = pd.read_csv("dataset.csv")
+
+print("Shape:", df.shape)
+print("\nColumn Names:")
+print(df.columns.tolist())
+print("\nData Types:")
+print(df.dtypes)
+print("\nMissing Values:")
+print(df.isnull().sum())
+print("\nDuplicate Count:", df.duplicated().sum())
+
+profile = ProfileReport(
+    df,
+    title="Data Profiling Report",
+    explorative=True
+)
+profile.to_file("data_profiling_report.html")
+print("\nReport saved as data_profiling_report.html")
+
+
+# ----- Question 2  [Same as Q3] -----
+# Load a CSV dataset using Pandas and display its first five rows, dimensions,
+# data types, and summary information.
+
+# --- Python ---
+import pandas as pd
+
+df = pd.read_csv("dataset.csv")
+
+print("First Five Rows:")
+print(df.head())
+
+print("\nDimensions (rows, columns):", df.shape)
+print("Number of Rows:", df.shape[0])
+print("Number of Columns:", df.shape[1])
+
+print("\nData Types:")
+print(df.dtypes)
+
+print("\nSummary Information:")
+df.info()
+
+print("\nStatistical Summary:")
+print(df.describe())
+
+
+
+# ============================== SET 2 ==============================
+
+# ----- Question 1  [Same as Q4] -----
+# Using subject_summary_clean.csv, calculate the overall average pass
+# percentage, total failures, and total absentees. Display the results with
+# suitable labels.
+
+# --- Python ---
+import pandas as pd
+
+df = pd.read_csv("subject_summary_clean.csv")
+
+print(df.head())
+print("Shape:", df.shape)
+print("\nColumns:")
+print(df.columns.tolist())
+
+overall_pass_percentage = df["pass_percentage"].mean()
+total_failures = df["total_failures"].sum()
+total_absent = df["absent"].sum()
+
+print("\nOverall Average Pass Percentage:",
+      round(overall_pass_percentage, 2))
+print("Total Failures:", total_failures)
+print("Total Absentees:", total_absent)
+
+
+# ----- Question 2  [Same as Q9] -----
+# Design a solution architecture for a Student Data Analytics System. Draw a
+# labelled diagram showing data sources, ingestion, processing, storage, and
+# visualization.
+
+# --- Diagram ---
++--------------------------------------------------------+
+|                     DATA SOURCES                       |
+|  Student Details | Attendance Records                  |
+|  Examination Marks | Course Information                |
+|  (CSV / Excel files, MySQL database)                   |
++--------------------------------------------------------+
+                           |
+                           v
++--------------------------------------------------------+
+|                    DATA INGESTION                      |
+|           Python Scripts / Apache NiFi                 |
++--------------------------------------------------------+
+                           |
+                           v
++--------------------------------------------------------+     +--------------+
+|                   DATA PROCESSING                      |<--->| Monitoring,  |
+|  Cleaning | Validation | Transformation | Integration  |     | Logging &    |
+|              (Python, Pandas / Spark)                  |     | Security     |
++--------------------------------------------------------+     +--------------+
+                           |
+                           v
++--------------------------------------------------------+
+|                     DATA STORAGE                       |
+|     Raw and Processed Data | MySQL / PostgreSQL        |
++--------------------------------------------------------+
+                           |
+                           v
++--------------------------------------------------------+
+|              ANALYSIS AND VISUALIZATION                |
+|  SQL Queries | Power BI / Tableau | Reports, Dashboards|
++--------------------------------------------------------+
+
+ Data flows from source systems to ingestion, processing,
+ storage, and analytics.
+
+
+
+# ============================== SET 3 ==============================
+
+# ----- Question 1  [Same as Q6] -----
+# Create a performance_level column using these rules: Excellent (pass
+# percentage >= 90), Good (>= 75), Average (>= 60), and Needs Improvement (<
+# 60). Display the subject-wise result.
+
+# --- Python ---
+import pandas as pd
+
+df = pd.read_csv("subject_summary_clean.csv")
+
+def performance_level(pass_percentage):
+    if pass_percentage >= 90:
+        return "Excellent"
+    elif pass_percentage >= 75:
+        return "Good"
+    elif pass_percentage >= 60:
+        return "Average"
+    else:
+        return "Needs Improvement"
+
+df["performance_level"] = df["pass_percentage"].apply(
+    performance_level
+)
+
+print(df[["subject_name", "pass_percentage",
+          "performance_level"]].to_string(index=False))
+
+
+# ----- Question 2  [Same as Q12] -----
+# Write a Python/Pandas ETL pipeline that extracts data from a CSV file,
+# handles missing values, removes duplicate records, and saves the cleaned
+# data to a new CSV file.
+
+# --- Python ---
+import pandas as pd
+
+df = pd.read_csv("dataset.csv")
+print("Extracted data shape:", df.shape)
+print("\nMissing values before cleaning:")
+print(df.isnull().sum())
+print("Duplicate records before cleaning:", df.duplicated().sum())
+
+df = df.drop_duplicates()
+
+for col in df.columns:
+    if pd.api.types.is_numeric_dtype(df[col]):
+        df[col] = df[col].fillna(df[col].mean())
+    else:
+        df[col] = df[col].fillna("Unknown")
+
+print("\nMissing values after cleaning:")
+print(df.isnull().sum())
+print("Duplicate records after cleaning:", df.duplicated().sum())
+
+df.to_csv("cleaned_dataset.csv", index=False)
+print("\nCleaned data shape:", df.shape)
+print("Cleaned data saved to cleaned_dataset.csv")
+
+
+
+# ============================== SET 4 ==============================
+
+# ----- Question 1  [Same as Q8] -----
+# Create a bar chart of subject-wise pass percentage using Matplotlib. Add a
+# title, axis labels, and readable subject labels.
+
+# --- Python ---
+import pandas as pd
+
+df = pd.read_csv("subject_summary_clean.csv")
+import matplotlib.pyplot as plt
+
+plt.figure(figsize=(10, 5))
+plt.bar(df["subject_name"], df["pass_percentage"])
+plt.xlabel("Subject")
+plt.ylabel("Pass Percentage")
+plt.title("Subject-wise Pass Percentage")
+plt.xticks(rotation=45, ha="right")
+plt.tight_layout()
+plt.show()
+
+
+# ----- Question 2  [NEW] -----
+# Identify potential data sources for a given academic data analytics
+# requirement. Evaluate the relevance and reliability of each source, prepare
+# a data source documentation table, and list the access credentials or
+# permissions required to obtain the data.
+
+# --- Answer ---
+Requirement: Analyze subject-wise student performance (pass %, failures,
+absentees, attendance, marks) and find the subjects that need intervention.
+
+Evaluation criteria
+Relevance   - Does the source contain the data the requirement needs?
+Reliability - Is the source official, accurate, complete and up to date?
+
+Data Source Documentation Table
+Source              Data provided             Format     Relevance  Reliability  Access / permission
+------------------  ------------------------  ---------  ---------  -----------  --------------------
+Student Info        student_id, name,         MySQL      High       High         Read-only DB login
+System (SIS)        branch, semester
+Exam results        marks, pass %, failures,  CSV/Excel  High       High         Exam cell (CoE)
+(subject_summary)   absentees                                                    approval
+Attendance records  classes held / attended   CSV/Excel  High       Medium       HOD approval +
+                                                                                 shared-drive access
+Course information  subject code, name,       CSV        Medium     High         Academic portal
+                    credits                                                      read access
+LMS / feedback      feedback scores           Forms/API  Low        Medium       API key / form
+                                                                                 owner access
+
+Attendance is Medium because many faculty enter it manually; feedback is
+Medium because it is self-reported and often incomplete.
+
+Access: read-only, over the campus network / VPN. Student data is
+confidential and is used only for academic analysis.
+
+
+
+# ============================== SET 5 ==============================
+
+# ----- Question 1  [Same as Q5] -----
+# Display subject-wise pass percentage, total failures, and absentees using
+# subject_summary_clean.csv.
+
+# --- Python ---
+import pandas as pd
+
+df = pd.read_csv("subject_summary_clean.csv")
+
+subject_analysis = df[
+    ["subject_name", "pass_percentage",
+     "total_failures", "absent"]
+]
+print("Subject-wise Analysis:")
+print(subject_analysis.to_string(index=False))
+
+
+# ----- Question 2  [Same as Q10] -----
+# Draw and explain a data engineering architecture for an academic performance
+# analytics system. Identify suitable technologies for the major components.
+
+# --- Diagram ---
+  +-------------+  +-------------+  +-------------+  +-------------+
+  |  Student    |  | Attendance  |  | Exam Marks  |  |  Course     |
+  |  Details    |  |  Records    |  | / Results   |  |  Info       |
+  | (MySQL)     |  | (CSV/Excel) |  | (CSV/Excel) |  | (CSV)       |
+  +------+------+  +------+------+  +------+------+  +------+------+
+         |                |                |                |
+         +----------------+-------+--------+----------------+
+                                  |
+                                  v
+                  +-------------------------------+
+                  |        DATA INGESTION         |       +----------------+
+                  |  Python scripts / Apache NiFi |       |  ORCHESTRATION |
+                  +-------------------------------+       | Apache Airflow |
+                                  |                       | (schedules all |
+                                  v                       |  pipeline      |
+                  +-------------------------------+       |  tasks)        |
+                  |       DATA PROCESSING         |<------+----------------+
+                  |  Python, Pandas / Spark       |
+                  |  validate -> clean ->         |       +----------------+
+                  |  transform -> integrate       |<----->|  MONITORING &  |
+                  |  KPIs: pass %, failures,      |       |  SECURITY      |
+                  |  absentees, performance_level |       | Python logging,|
+                  +-------------------------------+       | access control,|
+                                  |                       | backups        |
+                                  v                       +----------------+
+                  +-------------------------------+
+                  |         DATA STORAGE          |
+                  |  Raw zone  : CSV / S3 / HDFS  |
+                  |  Clean zone: MySQL/PostgreSQL |
+                  +-------------------------------+
+                                  |
+                                  v
+                  +-------------------------------+
+                  |   ANALYSIS & VISUALIZATION    |
+                  |  SQL, Matplotlib,             |
+                  |  Power BI / Tableau dashboards|
+                  +-------------------------------+
+
+
+# --- Technologies ---
+Component               Technology / Tool               Purpose
+----------------------  ------------------------------  -------------------------------
+Data sources            CSV, Excel, MySQL               Provide input data
+Data ingestion          Python (Apache NiFi)            Extract data from sources
+Data processing         Python, Pandas (Apache Spark)   Clean and transform data
+Data storage            MySQL or PostgreSQL             Store processed data
+Workflow orchestration  Apache Airflow                  Schedule and manage tasks
+Data analysis           SQL                             Query and analyze data
+Visualization           Power BI or Tableau             Reports and dashboards
+Monitoring              Python logging                  Record execution and errors
+
+
+# --- Explanation ---
+- Sources: Academic data comes from several systems: student master data in
+  MySQL, and attendance, marks and course files in CSV/Excel.
+- Ingestion: Python scripts read each source on a schedule and pass the data on.
+- Processing: Pandas validates IDs and types, removes duplicates, fills missing
+  values, joins datasets on student_id / subject_code, and computes KPIs such as
+  average pass %, total failures, absentees, performance_level and academic_risk.
+- Storage: Raw files are kept unchanged for traceability, and the cleaned,
+  integrated tables are loaded into MySQL/PostgreSQL.
+- Analysis & visualization: SQL queries and dashboards show subject-wise
+  results and the subjects that need intervention.
+- Orchestration & monitoring: Airflow runs the steps in order and retries
+  failures. Logging records each run. Access control protects student data.
+
+
+
+# ============================== SET 6 ==============================
+
+# ----- Question 1  [Same as Q7] -----
+# Create an academic_risk column that is True when pass_percentage < 75 or
+# total_failures > 0. Display the subjects requiring attention.
+
+# --- Python ---
+import pandas as pd
+
+df = pd.read_csv("subject_summary_clean.csv")
+
+df["academic_risk"] = (
+    (df["pass_percentage"] < 75) |
+    (df["total_failures"] > 0)
+)
+
+print(df[["subject_name", "pass_percentage",
+          "total_failures", "academic_risk"]].to_string(index=False))
+
+attention_subjects = df[df["academic_risk"]]
+
+print("\nSubjects Requiring Attention:")
+print(attention_subjects[
+    ["subject_name", "pass_percentage",
+     "total_failures"]
+].to_string(index=False))
+
+
+# ----- Question 2  [NEW] -----
+# Gather business requirements from relevant stakeholders for a Student Data
+# Analytics System. Define the key metrics and KPIs, identify the required
+# columns and rows from each data source, identify derived columns needed for
+# analysis, and prepare a Data Requirements Specification document.
+
+# --- Answer ---
+Stakeholders and business requirements
+- Management : overall pass %, total failures
+- HOD        : subject-wise performance, subjects needing intervention
+- Faculty    : students with low attendance / low marks
+- Exam cell  : failures, absentees, score-band distribution
+
+Key metrics / KPIs
+1. Overall average pass %     = mean(pass_percentage)
+2. Total failures             = sum(total_failures)
+3. Total absentees            = sum(absent)
+4. Subjects needing attention = count(academic_risk = True)
+5. Attendance %               = classes_attended / classes_held * 100
+6. Average marks              = mean(marks) per student
+
+DATA REQUIREMENTS SPECIFICATION
+Required columns
+  subject_summary_clean.csv : subject_code, subject_name, pass_percentage,
+                              total_failures, absent, score bands
+  students.csv              : student_id, name, branch, semester
+  attendance.csv            : student_id, subject_code, classes_held,
+                              classes_attended
+  marks.csv                 : student_id, subject_code, marks
+
+Required rows : current semester, active students only, no blank IDs,
+                no duplicate rows.
+
+Derived columns
+  performance_level = >=90 Excellent, >=75 Good, >=60 Average,
+                      else Needs Improvement
+  academic_risk     = pass_percentage < 75 OR total_failures > 0
+  attendance_pct    = classes_attended / classes_held * 100
+  average_marks     = mean(marks) per student_id
+
+Quality rules : pass % between 0 and 100, counts >= 0,
+                classes_attended <= classes_held.
+
+
+
+# ============================== SET 7 ==============================
+
+# ----- Question 1  [Shortened from Q13] -----
+# Implement an ETL workflow that extracts data, cleans and transforms it,
+# loads the result into a destination CSV file, and prints or logs the
+# pipeline execution status.
+
+# --- Python ---
+import logging
+import pandas as pd
+
+logging.basicConfig(level=logging.INFO,
+                    format="%(asctime)s - %(levelname)s - %(message)s",
+                    handlers=[logging.FileHandler("etl_pipeline.log"),
+                              logging.StreamHandler()],
+                    force=True)
+
+def run_pipeline(source, destination):
+    logging.info("ETL PIPELINE STARTED")
+    try:
+        df = pd.read_csv(source)
+        logging.info("EXTRACT: %d rows read from %s", len(df), source)
+
+        before = len(df)
+        df = df.drop_duplicates()
+        missing = int(df.isnull().sum().sum())
+        df = df.fillna(df.mean(numeric_only=True)).fillna("Unknown")
+        df.columns = df.columns.str.strip().str.lower().str.replace(" ", "_")
+        logging.info("TRANSFORM: %d duplicates removed, %d missing values filled",
+                     before - len(df), missing)
+
+        df.to_csv(destination, index=False)
+        logging.info("LOAD: %d rows saved to %s", len(df), destination)
+        logging.info("ETL PIPELINE COMPLETED SUCCESSFULLY")
+    except Exception as e:
+        logging.error("ETL PIPELINE FAILED: %s", e)
+
+run_pipeline("dataset.csv", "transformed_dataset.csv")
+
+
+# ----- Question 2  [NEW] -----
+# Perform data normalization and scaling on suitable numerical attributes in a
+# dataset. Implement an appropriate technique, such as Min-Max normalization
+# or Standardization, and display the transformed results.
+
+# --- Python ---
+import pandas as pd
+from sklearn.preprocessing import MinMaxScaler, StandardScaler
+
+df = pd.read_csv("subject_summary_clean.csv")
+cols = ["pass_percentage", "total_failures", "absent"]
+print("Original Data:")
+print(df[cols])
+
+minmax = pd.DataFrame(MinMaxScaler().fit_transform(df[cols]), columns=cols)
+print("\nMin-Max Normalized Data:")
+print(minmax.round(3))
+
+zscore = pd.DataFrame(StandardScaler().fit_transform(df[cols]), columns=cols)
+print("\nStandardized Data:")
+print(zscore.round(3))
+
+print("\nMin-Max min:", minmax.min().round(2).tolist(),
+      " max:", minmax.max().round(2).tolist())
+print("Z-score mean:", zscore.mean().abs().round(2).tolist(),
+      " std:", zscore.std(ddof=0).round(2).tolist())
+
+
+
+# ============================== SET 8 ==============================
+
+# ----- Question 1  [Same as Q11] -----
+# Design a data pipeline that combines student details, attendance, and
+# examination marks and delivers the integrated data to storage and a
+# reporting dashboard. Draw and label the main components and data flow.
+
+# --- Diagram ---
+  +-----------------+   +-----------------+   +-----------------+
+  | students.csv    |   | attendance.csv  |   | marks.csv       |
+  | student_id,     |   | student_id,     |   | student_id,     |
+  | name, branch    |   | classes_held,   |   | subject, marks  |
+  |                 |   | classes_attended|   |                 |
+  +--------+--------+   +--------+--------+   +--------+--------+
+           |                     |                     |
+           +---------------------+---------------------+
+                                 |   (1) EXTRACT / INGEST
+                                 v       Python scripts
+                    +---------------------------+
+                    |  (2) VALIDATE             |
+                    |  valid student_id,        |
+                    |  data types, required     |
+                    |  fields                   |
+                    +---------------------------+
+                                 |
+                                 v
+                    +---------------------------+
+                    |  (3) CLEAN                |
+                    |  remove duplicates,       |
+                    |  handle missing values,   |
+                    |  fix formats              |
+                    +---------------------------+
+                                 |
+                                 v
+                    +---------------------------+
+                    |  (4) TRANSFORM/INTEGRATE  |
+                    |  JOIN on student_id       |
+                    |  attendance % =           |
+                    |   attended/held * 100     |
+                    |  average marks            |
+                    +---------------------------+
+                                 |
+                                 v
+                    +---------------------------+
+                    |  (5) LOAD -> STORAGE      |
+                    |  MySQL / PostgreSQL table |
+                    |  student_performance      |
+                    +---------------------------+
+                                 |
+                                 v
+                    +---------------------------+
+                    |  (6) REPORTING DASHBOARD  |
+                    |  Power BI / Tableau / SQL |
+                    |  attendance vs marks,     |
+                    |  low-attendance list      |
+                    +---------------------------+
+
+  Orchestration: Apache Airflow runs steps 1-6 on a schedule.
+  Monitoring: Python logging records each step's status and errors.
+
+
+# ----- Question 2  [NEW] -----
+# Develop a data ingestion script or use an ETL tool to extract data from the
+# identified source systems, transform the data into the required storage
+# format, and load it into the configured storage account. Demonstrate the
+# successful ingestion of the data.
+
+# --- Python ---
+import pandas as pd
+print("Data Ingestion Started")
+df = pd.read_csv("student_data.csv")
+print("Data Extracted Successfully")
+df = df.drop_duplicates()
+df = df.fillna(0)
+print("Data Transformed Successfully")
+df.to_csv("student_storage.csv", index=False)
+print("Data Loaded Successfully")
+print("Data Ingestion Completed Successfully")
+print(df.head())
+
+
+
+# ============================== SET 9 ==============================
+
+# ----- Question 1  [Same as Q2] -----
+# Generate a ydata-profiling report for a CSV dataset. Identify missing
+# values, duplicate records, data types, and other useful data-quality
+# observations from the report.
+
+# --- Python ---
+!pip install -q ydata-profiling
+
+import pandas as pd
+from ydata_profiling import ProfileReport
+
+df = pd.read_csv("dataset.csv")
+
+profile = ProfileReport(
+    df,
+    title="Data Quality Report",
+    explorative=True
+)
+profile.to_file("data_quality_report.html")
+profile.to_notebook_iframe()
+
+print("Records:", df.shape[0], " Attributes:", df.shape[1])
+print("\nData Types:")
+print(df.dtypes)
+print("\nMissing Values per Column:")
+print(df.isnull().sum())
+print("\nMissing %:")
+print((df.isnull().mean() * 100).round(2))
+print("\nDuplicate Records:", df.duplicated().sum())
+print("\nUnique Values per Column:")
+print(df.nunique())
+print("\nDescriptive Statistics:")
+print(df.describe())
+
+
+# ----- Question 2  [NEW] -----
+# Schedule and automate the data ingestion process for regular updates.
+# Monitor the pipeline execution, record logs, and identify errors or
+# performance issues.
+
+# --- Python ---
+!pip install -q schedule
+
+import time
+import logging
+import pandas as pd
+import schedule
+
+logging.basicConfig(level=logging.INFO,
+                    format="%(asctime)s - %(levelname)s - %(message)s",
+                    handlers=[logging.FileHandler("ingestion.log"),
+                              logging.StreamHandler()],
+                    force=True)
+
+runs = 0
+
+def ingest():
+    global runs
+    runs += 1
+    start = time.time()
+    try:
+        df = pd.read_csv("dataset.csv")
+        df = df.drop_duplicates().dropna(how="all")
+        df.to_csv("ingested_data.csv", index=False)
+        logging.info("Run %d SUCCESS: %d rows ingested", runs, len(df))
+    except Exception as e:
+        logging.error("Run %d FAILED: %s", runs, e)
+    duration = time.time() - start
+    logging.info("Run %d took %.3f s", runs, duration)
+    if duration > 5:
+        logging.warning("Run %d is slow (more than 5 s)", runs)
+
+schedule.every(10).seconds.do(ingest)
+
+while runs < 3:
+    schedule.run_pending()
+    time.sleep(1)
+print("Logs saved to ingestion.log")
+
+
+
+# ============================== SET 10 ==============================
+
+# ----- Question 1  [NEW] -----
+# Apply business rules to a dataset and derive new columns required for
+# analysis. Document the transformation logic, execute the transformations,
+# and save the resulting analysis-ready dataset.
+
+# --- Transformation Logic ---
+Rule  New column         Logic
+----  -----------------  ---------------------------------------------
+R1    pass_percentage    marks / total_marks * 100 (2 decimals)
+R2    performance_level  >=90 Excellent, >=75 Good, >=60 Average,
+                         else Needs Improvement
+R3    academic_risk      True if pass_percentage < 75
+
+
+# --- Python ---
+import pandas as pd
+
+df = pd.read_csv("student_data.csv")
+print("Original Data:")
+print(df.head())
+
+total_marks = 100
+df["pass_percentage"] = (df["marks"] / total_marks * 100).round(2)
+
+df["performance_level"] = df["pass_percentage"].apply(
+    lambda x: "Excellent" if x >= 90 else
+    "Good" if x >= 75 else
+    "Average" if x >= 60 else
+    "Needs Improvement"
+)
+
+df["academic_risk"] = df["pass_percentage"] < 75
+
+print("\nTransformed Data:")
+print(df.head())
+
+df.to_csv("analysis_ready_data.csv", index=False)
+print("\nAnalysis-ready dataset saved successfully!")
+
+
+# ----- Question 2  [Same as Q12] -----
+# Write a Python/Pandas ETL pipeline that extracts data from a CSV file,
+# handles missing values, removes duplicate records, and saves the cleaned
+# data to a new CSV file.
+
+# --- Python ---
+import pandas as pd
+
+df = pd.read_csv("dataset.csv")
+print("Extracted data shape:", df.shape)
+print("\nMissing values before cleaning:")
+print(df.isnull().sum())
+print("Duplicate records before cleaning:", df.duplicated().sum())
+
+df = df.drop_duplicates()
+
+for col in df.columns:
+    if pd.api.types.is_numeric_dtype(df[col]):
+        df[col] = df[col].fillna(df[col].mean())
+    else:
+        df[col] = df[col].fillna("Unknown")
+
+print("\nMissing values after cleaning:")
+print(df.isnull().sum())
+print("Duplicate records after cleaning:", df.duplicated().sum())
+
+df.to_csv("cleaned_dataset.csv", index=False)
+print("\nCleaned data shape:", df.shape)
+print("Cleaned data saved to cleaned_dataset.csv")
+
+
+
+# ============================== SET 11 ==============================
+
+# ----- Question 1  [Same as Q1] -----
+# Load a CSV dataset using Pandas. Display its shape, column names, data
+# types, missing values, and duplicate count. Generate and save a
+# ydata-profiling HTML report.
+
+# --- Python ---
+!pip install -q ydata-profiling
+
+import pandas as pd
+from ydata_profiling import ProfileReport
+
+df = pd.read_csv("dataset.csv")
+
+print("Shape:", df.shape)
+print("\nColumn Names:")
+print(df.columns.tolist())
+print("\nData Types:")
+print(df.dtypes)
+print("\nMissing Values:")
+print(df.isnull().sum())
+print("\nDuplicate Count:", df.duplicated().sum())
+
+profile = ProfileReport(
+    df,
+    title="Data Profiling Report",
+    explorative=True
+)
+profile.to_file("data_profiling_report.html")
+print("\nReport saved as data_profiling_report.html")
+
+
+# ----- Question 2  [Same as Q4] -----
+# Using subject_summary_clean.csv, calculate the average pass percentage,
+# total failures, and total absentees. Display the results.
+
+# --- Python ---
+import pandas as pd
+
+df = pd.read_csv("subject_summary_clean.csv")
+
+print(df.head())
+print("Shape:", df.shape)
+print("\nColumns:")
+print(df.columns.tolist())
+
+overall_pass_percentage = df["pass_percentage"].mean()
+total_failures = df["total_failures"].sum()
+total_absent = df["absent"].sum()
+
+print("\nOverall Average Pass Percentage:",
+      round(overall_pass_percentage, 2))
+print("Total Failures:", total_failures)
+print("Total Absentees:", total_absent)
+
+
+
+# ============================== SET 12 ==============================
+
+# ----- Question 1  [Lab Task 1 program] -----
+# Perform data profiling on a given CSV file using ydata-profiling. Save the
+# profiling report as an HTML file.
+
+# --- Python ---
+!pip install -q ydata-profiling
+
+import pandas as pd
+from ydata_profiling import ProfileReport
+
+df = pd.read_csv("dataset.csv")
+df.head()
+
+print("Shape:", df.shape)
+print("\nData Types:")
+print(df.dtypes)
+
+profile = ProfileReport(
+    df,
+    title="Data Profiling Report",
+    explorative=True
+)
+profile.to_file("data_profiling_report.html")
+
+
+# ----- Question 2  [Same as Q9] -----
+# Design a solution architecture for a Student Data Analytics System. Draw a
+# labelled diagram showing data sources, ingestion, processing, storage, and
+# visualization.
+
+# --- Diagram ---
++--------------------------------------------------------+
+|                     DATA SOURCES                       |
+|  Student Details | Attendance Records                  |
+|  Examination Marks | Course Information                |
+|  (CSV / Excel files, MySQL database)                   |
++--------------------------------------------------------+
+                           |
+                           v
++--------------------------------------------------------+
+|                    DATA INGESTION                      |
+|           Python Scripts / Apache NiFi                 |
++--------------------------------------------------------+
+                           |
+                           v
++--------------------------------------------------------+     +--------------+
+|                   DATA PROCESSING                      |<--->| Monitoring,  |
+|  Cleaning | Validation | Transformation | Integration  |     | Logging &    |
+|              (Python, Pandas / Spark)                  |     | Security     |
++--------------------------------------------------------+     +--------------+
+                           |
+                           v
++--------------------------------------------------------+
+|                     DATA STORAGE                       |
+|     Raw and Processed Data | MySQL / PostgreSQL        |
++--------------------------------------------------------+
+                           |
+                           v
++--------------------------------------------------------+
+|              ANALYSIS AND VISUALIZATION                |
+|  SQL Queries | Power BI / Tableau | Reports, Dashboards|
++--------------------------------------------------------+
+
+ Data flows from source systems to ingestion, processing,
+ storage, and analytics.
+
+
+
+# ============================== SET 13 ==============================
+
+# ----- Question 1  [Same as Q3] -----
+# Load a CSV dataset with Pandas and inspect its first five rows, dimensions,
+# and data types.
+
+# --- Python ---
+import pandas as pd
+
+df = pd.read_csv("dataset.csv")
+
+print("First Five Rows:")
+print(df.head())
+
+print("\nDimensions (rows, columns):", df.shape)
+print("Number of Rows:", df.shape[0])
+print("Number of Columns:", df.shape[1])
+
+print("\nData Types:")
+print(df.dtypes)
+
+print("\nSummary Information:")
+df.info()
+
+print("\nStatistical Summary:")
+print(df.describe())
+
+
+# ----- Question 2  [Same as Q12] -----
+# Create a basic ETL pipeline in Python: extract data from a CSV file, clean
+# missing and duplicate records, and save the cleaned data to a new CSV file.
+
+# --- Python ---
+import pandas as pd
+
+df = pd.read_csv("dataset.csv")
+print("Extracted data shape:", df.shape)
+print("\nMissing values before cleaning:")
+print(df.isnull().sum())
+print("Duplicate records before cleaning:", df.duplicated().sum())
+
+df = df.drop_duplicates()
+
+for col in df.columns:
+    if pd.api.types.is_numeric_dtype(df[col]):
+        df[col] = df[col].fillna(df[col].mean())
+    else:
+        df[col] = df[col].fillna("Unknown")
+
+print("\nMissing values after cleaning:")
+print(df.isnull().sum())
+print("Duplicate records after cleaning:", df.duplicated().sum())
+
+df.to_csv("cleaned_dataset.csv", index=False)
+print("\nCleaned data shape:", df.shape)
+print("Cleaned data saved to cleaned_dataset.csv")
+
+
+
+# ============================== SET 14 ==============================
+
+# ----- Question 1  [Same as Q5] -----
+# Calculate subject-wise pass percentage, total failures, and absentees using
+# subject_summary_clean.csv.
+
+# --- Python ---
+import pandas as pd
+
+df = pd.read_csv("subject_summary_clean.csv")
+
+subject_analysis = df[
+    ["subject_name", "pass_percentage",
+     "total_failures", "absent"]
+]
+print("Subject-wise Analysis:")
+print(subject_analysis.to_string(index=False))
+
+
+# ----- Question 2  [Same as Q10] -----
+# Draw a solution architecture diagram for an academic performance analytics
+# system and identify a suitable technology for each component.
+
+# --- Diagram ---
+  +-------------+  +-------------+  +-------------+  +-------------+
+  |  Student    |  | Attendance  |  | Exam Marks  |  |  Course     |
+  |  Details    |  |  Records    |  | / Results   |  |  Info       |
+  | (MySQL)     |  | (CSV/Excel) |  | (CSV/Excel) |  | (CSV)       |
+  +------+------+  +------+------+  +------+------+  +------+------+
+         |                |                |                |
+         +----------------+-------+--------+----------------+
+                                  |
+                                  v
+                  +-------------------------------+
+                  |        DATA INGESTION         |       +----------------+
+                  |  Python scripts / Apache NiFi |       |  ORCHESTRATION |
+                  +-------------------------------+       | Apache Airflow |
+                                  |                       | (schedules all |
+                                  v                       |  pipeline      |
+                  +-------------------------------+       |  tasks)        |
+                  |       DATA PROCESSING         |<------+----------------+
+                  |  Python, Pandas / Spark       |
+                  |  validate -> clean ->         |       +----------------+
+                  |  transform -> integrate       |<----->|  MONITORING &  |
+                  |  KPIs: pass %, failures,      |       |  SECURITY      |
+                  |  absentees, performance_level |       | Python logging,|
+                  +-------------------------------+       | access control,|
+                                  |                       | backups        |
+                                  v                       +----------------+
+                  +-------------------------------+
+                  |         DATA STORAGE          |
+                  |  Raw zone  : CSV / S3 / HDFS  |
+                  |  Clean zone: MySQL/PostgreSQL |
+                  +-------------------------------+
+                                  |
+                                  v
+                  +-------------------------------+
+                  |   ANALYSIS & VISUALIZATION    |
+                  |  SQL, Matplotlib,             |
+                  |  Power BI / Tableau dashboards|
+                  +-------------------------------+
+
+
+# --- Technologies ---
+Component               Technology / Tool               Purpose
+----------------------  ------------------------------  -------------------------------
+Data sources            CSV, Excel, MySQL               Provide input data
+Data ingestion          Python (Apache NiFi)            Extract data from sources
+Data processing         Python, Pandas (Apache Spark)   Clean and transform data
+Data storage            MySQL or PostgreSQL             Store processed data
+Workflow orchestration  Apache Airflow                  Schedule and manage tasks
+Data analysis           SQL                             Query and analyze data
+Visualization           Power BI or Tableau             Reports and dashboards
+Monitoring              Python logging                  Record execution and errors
+
+
+
+# ============================== SET 15 ==============================
+
+# ----- Question 1  [Same as Q6] -----
+# Create a performance_level column using these rules: Excellent (pass
+# percentage >= 90), Good (>= 75), Average (>= 60), and Needs Improvement (<
+# 60). Display the result.
+
+# --- Python ---
+import pandas as pd
+
+df = pd.read_csv("subject_summary_clean.csv")
+
+def performance_level(pass_percentage):
+    if pass_percentage >= 90:
+        return "Excellent"
+    elif pass_percentage >= 75:
+        return "Good"
+    elif pass_percentage >= 60:
+        return "Average"
+    else:
+        return "Needs Improvement"
+
+df["performance_level"] = df["pass_percentage"].apply(
+    performance_level
+)
+
+print(df[["subject_name", "pass_percentage",
+          "performance_level"]].to_string(index=False))
+
+
+# ----- Question 2  [Same as Q12] -----
+# Write a Python/Pandas ETL program to extract a CSV dataset, remove duplicate
+# records, handle missing values, and save the transformed data.
+
+# --- Python ---
+import pandas as pd
+
+df = pd.read_csv("dataset.csv")
+print("Extracted data shape:", df.shape)
+print("\nMissing values before cleaning:")
+print(df.isnull().sum())
+print("Duplicate records before cleaning:", df.duplicated().sum())
+
+df = df.drop_duplicates()
+
+for col in df.columns:
+    if pd.api.types.is_numeric_dtype(df[col]):
+        df[col] = df[col].fillna(df[col].mean())
+    else:
+        df[col] = df[col].fillna("Unknown")
+
+print("\nMissing values after cleaning:")
+print(df.isnull().sum())
+print("Duplicate records after cleaning:", df.duplicated().sum())
+
+df.to_csv("cleaned_dataset.csv", index=False)
+print("\nCleaned data shape:", df.shape)
+print("Cleaned data saved to cleaned_dataset.csv")
+
+
+
+# ============================== SET 16 ==============================
+
+# ----- Question 1  [Same as Q2] -----
+# Generate a ydata-profiling report for a CSV dataset and identify missing
+# values, duplicate records, and data types from the report.
+
+# --- Python ---
+!pip install -q ydata-profiling
+
+import pandas as pd
+from ydata_profiling import ProfileReport
+
+df = pd.read_csv("dataset.csv")
+
+profile = ProfileReport(
+    df,
+    title="Data Quality Report",
+    explorative=True
+)
+profile.to_file("data_quality_report.html")
+profile.to_notebook_iframe()
+
+print("Records:", df.shape[0], " Attributes:", df.shape[1])
+print("\nData Types:")
+print(df.dtypes)
+print("\nMissing Values per Column:")
+print(df.isnull().sum())
+print("\nMissing %:")
+print((df.isnull().mean() * 100).round(2))
+print("\nDuplicate Records:", df.duplicated().sum())
+print("\nUnique Values per Column:")
+print(df.nunique())
+print("\nDescriptive Statistics:")
+print(df.describe())
+
+
+# ----- Question 2  [Same as Q7] -----
+# Create an academic_risk column that is True when pass_percentage < 75 or
+# total_failures > 0. Display subjects requiring attention.
+
+# --- Python ---
+import pandas as pd
+
+df = pd.read_csv("subject_summary_clean.csv")
+
+df["academic_risk"] = (
+    (df["pass_percentage"] < 75) |
+    (df["total_failures"] > 0)
+)
+
+print(df[["subject_name", "pass_percentage",
+          "total_failures", "academic_risk"]].to_string(index=False))
+
+attention_subjects = df[df["academic_risk"]]
+
+print("\nSubjects Requiring Attention:")
+print(attention_subjects[
+    ["subject_name", "pass_percentage",
+     "total_failures"]
+].to_string(index=False))
+
+
+
+# ============================== SET 17 ==============================
+
+# ----- Question 1  [Same as Q11] -----
+# Design a data pipeline for student data from source files to a reporting
+# dashboard. Draw a diagram and label the main components.
+
+# --- Diagram ---
+  +-----------------+   +-----------------+   +-----------------+
+  | students.csv    |   | attendance.csv  |   | marks.csv       |
+  | student_id,     |   | student_id,     |   | student_id,     |
+  | name, branch    |   | classes_held,   |   | subject, marks  |
+  |                 |   | classes_attended|   |                 |
+  +--------+--------+   +--------+--------+   +--------+--------+
+           |                     |                     |
+           +---------------------+---------------------+
+                                 |   (1) EXTRACT / INGEST
+                                 v       Python scripts
+                    +---------------------------+
+                    |  (2) VALIDATE             |
+                    |  valid student_id,        |
+                    |  data types, required     |
+                    |  fields                   |
+                    +---------------------------+
+                                 |
+                                 v
+                    +---------------------------+
+                    |  (3) CLEAN                |
+                    |  remove duplicates,       |
+                    |  handle missing values,   |
+                    |  fix formats              |
+                    +---------------------------+
+                                 |
+                                 v
+                    +---------------------------+
+                    |  (4) TRANSFORM/INTEGRATE  |
+                    |  JOIN on student_id       |
+                    |  attendance % =           |
+                    |   attended/held * 100     |
+                    |  average marks            |
+                    +---------------------------+
+                                 |
+                                 v
+                    +---------------------------+
+                    |  (5) LOAD -> STORAGE      |
+                    |  MySQL / PostgreSQL table |
+                    |  student_performance      |
+                    +---------------------------+
+                                 |
+                                 v
+                    +---------------------------+
+                    |  (6) REPORTING DASHBOARD  |
+                    |  Power BI / Tableau / SQL |
+                    |  attendance vs marks,     |
+                    |  low-attendance list      |
+                    +---------------------------+
+
+  Orchestration: Apache Airflow runs steps 1-6 on a schedule.
+  Monitoring: Python logging records each step's status and errors.
+
+
+# ----- Question 2  [Same as Q12] -----
+# Implement an ETL pipeline using Python/Pandas to extract data from a CSV
+# file, clean it, and load the result into a new CSV file.
+
+# --- Python ---
+import pandas as pd
+
+df = pd.read_csv("dataset.csv")
+print("Extracted data shape:", df.shape)
+print("\nMissing values before cleaning:")
+print(df.isnull().sum())
+print("Duplicate records before cleaning:", df.duplicated().sum())
+
+df = df.drop_duplicates()
+
+for col in df.columns:
+    if pd.api.types.is_numeric_dtype(df[col]):
+        df[col] = df[col].fillna(df[col].mean())
+    else:
+        df[col] = df[col].fillna("Unknown")
+
+print("\nMissing values after cleaning:")
+print(df.isnull().sum())
+print("Duplicate records after cleaning:", df.duplicated().sum())
+
+df.to_csv("cleaned_dataset.csv", index=False)
+print("\nCleaned data shape:", df.shape)
+print("Cleaned data saved to cleaned_dataset.csv")
+
+
+
+# ============================== SET 18 ==============================
+
+# ----- Question 1  [Same as Q1] -----
+# Use Pandas to inspect a CSV dataset and generate an HTML profiling report
+# using ydata-profiling.
+
+# --- Python ---
+!pip install -q ydata-profiling
+
+import pandas as pd
+from ydata_profiling import ProfileReport
+
+df = pd.read_csv("dataset.csv")
+
+print("Shape:", df.shape)
+print("\nColumn Names:")
+print(df.columns.tolist())
+print("\nData Types:")
+print(df.dtypes)
+print("\nMissing Values:")
+print(df.isnull().sum())
+print("\nDuplicate Count:", df.duplicated().sum())
+
+profile = ProfileReport(
+    df,
+    title="Data Profiling Report",
+    explorative=True
+)
+profile.to_file("data_profiling_report.html")
+print("\nReport saved as data_profiling_report.html")
+
+
+# ----- Question 2  [Same as Q8] -----
+# Create a bar chart of subject-wise pass percentage using Matplotlib. Add a
+# title, axis labels, and readable subject labels.
+
+# --- Python ---
+import pandas as pd
+
+df = pd.read_csv("subject_summary_clean.csv")
+import matplotlib.pyplot as plt
+
+plt.figure(figsize=(10, 5))
+plt.bar(df["subject_name"], df["pass_percentage"])
+plt.xlabel("Subject")
+plt.ylabel("Pass Percentage")
+plt.title("Subject-wise Pass Percentage")
+plt.xticks(rotation=45, ha="right")
+plt.tight_layout()
+plt.show()
+
+
+
+# ============================== SET 19 ==============================
+
+# ----- Question 1  [Same as Q4] -----
+# Calculate the overall average pass percentage, total failures, and total
+# absentees from the academic performance dataset.
+
+# --- Python ---
+import pandas as pd
+
+df = pd.read_csv("subject_summary_clean.csv")
+
+print(df.head())
+print("Shape:", df.shape)
+print("\nColumns:")
+print(df.columns.tolist())
+
+overall_pass_percentage = df["pass_percentage"].mean()
+total_failures = df["total_failures"].sum()
+total_absent = df["absent"].sum()
+
+print("\nOverall Average Pass Percentage:",
+      round(overall_pass_percentage, 2))
+print("Total Failures:", total_failures)
+print("Total Absentees:", total_absent)
+
+
+# ----- Question 2  [Same as Q9] -----
+# Draw and explain a data engineering architecture showing data ingestion,
+# processing, storage, and visualization.
+
+# --- Diagram ---
++--------------------------------------------------------+
+|                     DATA SOURCES                       |
+|  Student Details | Attendance Records                  |
+|  Examination Marks | Course Information                |
+|  (CSV / Excel files, MySQL database)                   |
++--------------------------------------------------------+
+                           |
+                           v
++--------------------------------------------------------+
+|                    DATA INGESTION                      |
+|           Python Scripts / Apache NiFi                 |
++--------------------------------------------------------+
+                           |
+                           v
++--------------------------------------------------------+     +--------------+
+|                   DATA PROCESSING                      |<--->| Monitoring,  |
+|  Cleaning | Validation | Transformation | Integration  |     | Logging &    |
+|              (Python, Pandas / Spark)                  |     | Security     |
++--------------------------------------------------------+     +--------------+
+                           |
+                           v
++--------------------------------------------------------+
+|                     DATA STORAGE                       |
+|     Raw and Processed Data | MySQL / PostgreSQL        |
++--------------------------------------------------------+
+                           |
+                           v
++--------------------------------------------------------+
+|              ANALYSIS AND VISUALIZATION                |
+|  SQL Queries | Power BI / Tableau | Reports, Dashboards|
++--------------------------------------------------------+
+
+ Data flows from source systems to ingestion, processing,
+ storage, and analytics.
+
+
+# --- Explanation ---
+1. Data Sources: Student details, attendance records, examination marks and
+   course information, kept in CSV/Excel files and a MySQL database.
+2. Data Ingestion: Python scripts (or Apache NiFi) extract data from every
+   source and move it into the pipeline.
+3. Data Processing: Python/Pandas removes duplicates, handles missing values,
+   validates student IDs and data types, standardizes formats, and integrates
+   the datasets. It also calculates attendance % and average marks.
+4. Data Storage: Raw and processed data are stored in MySQL/PostgreSQL tables.
+5. Analysis & Visualization: SQL queries and Power BI/Tableau dashboards show
+   student performance, attendance patterns and course-wise results.
+6. Monitoring, Logging & Security: Applies across the pipeline. It records
+   execution and errors, controls access, and protects sensitive student data
+   with authentication and backups.
+
+
+
+# ============================== SET 20 ==============================
+
+# ----- Question 1  [Same as Q7] -----
+# Identify subjects requiring attention where pass_percentage < 75 or
+# total_failures > 0. Display the subject name, pass percentage, and failures.
+
+# --- Python ---
+import pandas as pd
+
+df = pd.read_csv("subject_summary_clean.csv")
+
+df["academic_risk"] = (
+    (df["pass_percentage"] < 75) |
+    (df["total_failures"] > 0)
+)
+
+print(df[["subject_name", "pass_percentage",
+          "total_failures", "academic_risk"]].to_string(index=False))
+
+attention_subjects = df[df["academic_risk"]]
+
+print("\nSubjects Requiring Attention:")
+print(attention_subjects[
+    ["subject_name", "pass_percentage",
+     "total_failures"]
+].to_string(index=False))
+
+
+# ----- Question 2  [Shortened from Q13] -----
+# Write a Python ETL workflow that extracts a CSV file, removes duplicates,
+# handles missing values, saves the cleaned output, and prints the pipeline
+# status.
+
+# --- Python ---
+import logging
+import pandas as pd
+
+logging.basicConfig(level=logging.INFO,
+                    format="%(asctime)s - %(levelname)s - %(message)s",
+                    handlers=[logging.FileHandler("etl_pipeline.log"),
+                              logging.StreamHandler()],
+                    force=True)
+
+def run_pipeline(source, destination):
+    logging.info("ETL PIPELINE STARTED")
+    try:
+        df = pd.read_csv(source)
+        logging.info("EXTRACT: %d rows read from %s", len(df), source)
+
+        before = len(df)
+        df = df.drop_duplicates()
+        missing = int(df.isnull().sum().sum())
+        df = df.fillna(df.mean(numeric_only=True)).fillna("Unknown")
+        df.columns = df.columns.str.strip().str.lower().str.replace(" ", "_")
+        logging.info("TRANSFORM: %d duplicates removed, %d missing values filled",
+                     before - len(df), missing)
+
+        df.to_csv(destination, index=False)
+        logging.info("LOAD: %d rows saved to %s", len(df), destination)
+        logging.info("ETL PIPELINE COMPLETED SUCCESSFULLY")
+    except Exception as e:
+        logging.error("ETL PIPELINE FAILED: %s", e)
+
+run_pipeline("dataset.csv", "transformed_dataset.csv")
