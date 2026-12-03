@@ -45,13 +45,13 @@ th{font-weight:600;background:var(--code)}
 .note{margin:12px 14px 0;padding:8px 12px;border-radius:6px;background:var(--code);color:var(--muted);font-size:.9rem;line-height:1.5}
 .part{font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:12px 0 -6px}
 nav .grp{font-size:.75rem;font-weight:600;color:var(--muted);align-self:center;width:100%}
-.qq+.qq{border-top:3px solid var(--line)}.qh{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 14px 0}.qn{font-weight:600;color:var(--accent)}.tag{font-size:.72rem;font-weight:600;padding:2px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted);background:var(--code)}.tag.new{background:var(--newbg);color:var(--newfg);border-color:var(--newfg)}:root{--newbg:#e7f5ec;--newfg:#16794c}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--newbg:#16291f;--newfg:#6fd3a0}}:root[data-theme="dark"]{--newbg:#16291f;--newfg:#6fd3a0}nav a.n{border-color:var(--newfg);color:var(--newfg)}</style>
+.qq+.qq{border-top:3px solid var(--line)}.qh{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 14px 0}.qn{font-weight:600;color:var(--accent)}.tag{font-size:.72rem;font-weight:600;padding:2px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted);background:var(--code)}.tag.new{background:var(--newbg);color:var(--newfg);border-color:var(--newfg)}:root{--newbg:#e7f5ec;--newfg:#16794c}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--newbg:#16291f;--newfg:#6fd3a0}}:root[data-theme="dark"]{--newbg:#16291f;--newfg:#6fd3a0}nav a.n{border-color:var(--newfg);color:var(--newfg)}.ds{margin:0;padding:0 14px 8px;font-size:.85rem;color:var(--muted)}.ds a{color:var(--accent);font-weight:600}.toplinks{display:flex;gap:8px;align-items:center}.toplinks a{font:600 .85rem var(--sans);color:var(--accent);border:1px solid var(--line);border-radius:6px;padding:6px 12px;text-decoration:none;background:var(--card)}</style>
 </head>
 <body>
 <main>
-<div class="top"><div><h1>Data Engineering Lab – Set-wise Programs</h1><p class="sub">20 sets · 40 questions · answers only · 6 new answers marked NEW</p></div><div style="display:flex;gap:8px;align-items:center"><a href="DE_Lab_20_Sets.pdf" style="font:600 .85rem var(--sans);color:var(--accent);border:1px solid var(--line);border-radius:6px;padding:6px 12px;text-decoration:none;background:var(--card)">PDF</a><button type="button" id="all">Copy all</button></div></div>
-<nav><span class="grp">Sets</span><a href="#s1">Set 1</a><a href="#s2">Set 2</a><a href="#s3">Set 3</a><a href="#s4">Set 4</a><a href="#s5">Set 5</a><a href="#s6">Set 6</a><a href="#s7">Set 7</a><a href="#s8">Set 8</a><a href="#s9">Set 9</a><a href="#s10">Set 10</a><a href="#s11">Set 11</a><a href="#s12">Set 12</a><a href="#s13">Set 13</a><a href="#s14">Set 14</a><a href="#s15">Set 15</a><a href="#s16">Set 16</a><a href="#s17">Set 17</a><a href="#s18">Set 18</a><a href="#s19">Set 19</a><a href="#s20">Set 20</a><span class="grp">New programs</span><a class="n" href="#s4-q2">Set 4 · Q2</a><a class="n" href="#s6-q2">Set 6 · Q2</a><a class="n" href="#s7-q2">Set 7 · Q2</a><a class="n" href="#s8-q2">Set 8 · Q2</a><a class="n" href="#s9-q2">Set 9 · Q2</a><a class="n" href="#s10-q1">Set 10 · Q1</a></nav>
-<section id="s1"><div class="head"><h2>Set 1</h2></div><div class="qq" id="s1-q1"><div class="qh"><span class="qn">Question 1</span><span class="tag">Same as Q1</span></div><p class="q">Load a CSV dataset using Pandas. Display its shape, column names, data types, missing values, and duplicate count. Generate and save a ydata-profiling HTML report.</p><div class="blk"><div class="bh"><span class="lab">Python</span><button type="button" data-i="0">Copy</button></div><div class="code"><pre id="c0">!pip install -q ydata-profiling
+<div class="top"><div><h1>Data Engineering Lab – Set-wise Programs</h1><p class="sub">20 sets · 40 questions · answers only · 6 new answers marked NEW</p></div><div class="toplinks"><a href="DE_Lab_20_Sets.pdf">PDF</a><button type="button" id="all">Copy all</button></div></div>
+<nav><span class="grp">Sets</span><a href="#s1">Set 1</a><a href="#s2">Set 2</a><a href="#s3">Set 3</a><a href="#s4">Set 4</a><a href="#s5">Set 5</a><a href="#s6">Set 6</a><a href="#s7">Set 7</a><a href="#s8">Set 8</a><a href="#s9">Set 9</a><a href="#s10">Set 10</a><a href="#s11">Set 11</a><a href="#s12">Set 12</a><a href="#s13">Set 13</a><a href="#s14">Set 14</a><a href="#s15">Set 15</a><a href="#s16">Set 16</a><a href="#s17">Set 17</a><a href="#s18">Set 18</a><a href="#s19">Set 19</a><a href="#s20">Set 20</a><span class="grp">Datasets (download)</span><a href="data/dataset.csv" download>dataset.csv</a><a href="data/subject_summary_clean.csv" download>subject_summary_clean.csv</a><a href="data/student_data.csv" download>student_data.csv</a><span class="grp">New programs</span><a class="n" href="#s4-q2">Set 4 · Q2</a><a class="n" href="#s6-q2">Set 6 · Q2</a><a class="n" href="#s7-q2">Set 7 · Q2</a><a class="n" href="#s8-q2">Set 8 · Q2</a><a class="n" href="#s9-q2">Set 9 · Q2</a><a class="n" href="#s10-q1">Set 10 · Q1</a></nav>
+<section id="s1"><div class="head"><h2>Set 1</h2></div><div class="qq" id="s1-q1"><div class="qh"><span class="qn">Question 1</span><span class="tag">Same as Q1</span></div><p class="q">Load a CSV dataset using Pandas. Display its shape, column names, data types, missing values, and duplicate count. Generate and save a ydata-profiling HTML report.</p><p class="ds">Dataset: <a href="data/dataset.csv" download>dataset.csv</a></p><div class="blk"><div class="bh"><span class="lab">Python</span><button type="button" data-i="0">Copy</button></div><div class="code"><pre id="c0">!pip install -q ydata-profiling
 
 import pandas as pd
 from ydata_profiling import ProfileReport
@@ -73,7 +73,7 @@ profile = ProfileReport(
     explorative=True
 )
 profile.to_file(&quot;data_profiling_report.html&quot;)
-print(&quot;\nReport saved as data_profiling_report.html&quot;)</pre></div></div></div><div class="qq" id="s1-q2"><div class="qh"><span class="qn">Question 2</span><span class="tag">Same as Q3</span></div><p class="q">Load a CSV dataset using Pandas and display its first five rows, dimensions, data types, and summary information.</p><div class="blk"><div class="bh"><span class="lab">Python</span><button type="button" data-i="1">Copy</button></div><div class="code"><pre id="c1">import pandas as pd
+print(&quot;\nReport saved as data_profiling_report.html&quot;)</pre></div></div></div><div class="qq" id="s1-q2"><div class="qh"><span class="qn">Question 2</span><span class="tag">Same as Q3</span></div><p class="q">Load a CSV dataset using Pandas and display its first five rows, dimensions, data types, and summary information.</p><p class="ds">Dataset: <a href="data/dataset.csv" download>dataset.csv</a></p><div class="blk"><div class="bh"><span class="lab">Python</span><button type="button" data-i="1">Copy</button></div><div class="code"><pre id="c1">import pandas as pd
 
 df = pd.read_csv(&quot;dataset.csv&quot;)
 
@@ -92,7 +92,7 @@ df.info()
 
 print(&quot;\nStatistical Summary:&quot;)
 print(df.describe())</pre></div></div></div></section>
-<section id="s2"><div class="head"><h2>Set 2</h2></div><div class="qq" id="s2-q1"><div class="qh"><span class="qn">Question 1</span><span class="tag">Same as Q4</span></div><p class="q">Using subject_summary_clean.csv, calculate the overall average pass percentage, total failures, and total absentees. Display the results with suitable labels.</p><div class="blk"><div class="bh"><span class="lab">Python</span><button type="button" data-i="2">Copy</button></div><div class="code"><pre id="c2">import pandas as pd
+<section id="s2"><div class="head"><h2>Set 2</h2></div><div class="qq" id="s2-q1"><div class="qh"><span class="qn">Question 1</span><span class="tag">Same as Q4</span></div><p class="q">Using subject_summary_clean.csv, calculate the overall average pass percentage, total failures, and total absentees. Display the results with suitable labels.</p><p class="ds">Dataset: <a href="data/subject_summary_clean.csv" download>subject_summary_clean.csv</a></p><div class="blk"><div class="bh"><span class="lab">Python</span><button type="button" data-i="2">Copy</button></div><div class="code"><pre id="c2">import pandas as pd
 
 df = pd.read_csv(&quot;subject_summary_clean.csv&quot;)
 
@@ -142,7 +142,7 @@ print(&quot;Total Absentees:&quot;, total_absent)</pre></div></div></div><div cl
 
  Data flows from source systems to ingestion, processing,
  storage, and analytics.</pre></div></div></div></section>
-<section id="s3"><div class="head"><h2>Set 3</h2></div><div class="qq" id="s3-q1"><div class="qh"><span class="qn">Question 1</span><span class="tag">Same as Q6</span></div><p class="q">Create a performance_level column using these rules: Excellent (pass percentage &gt;= 90), Good (&gt;= 75), Average (&gt;= 60), and Needs Improvement (&lt; 60). Display the subject-wise result.</p><div class="blk"><div class="bh"><span class="lab">Python</span><button type="button" data-i="4">Copy</button></div><div class="code"><pre id="c4">import pandas as pd
+<section id="s3"><div class="head"><h2>Set 3</h2></div><div class="qq" id="s3-q1"><div class="qh"><span class="qn">Question 1</span><span class="tag">Same as Q6</span></div><p class="q">Create a performance_level column using these rules: Excellent (pass percentage &gt;= 90), Good (&gt;= 75), Average (&gt;= 60), and Needs Improvement (&lt; 60). Display the subject-wise result.</p><p class="ds">Dataset: <a href="data/subject_summary_clean.csv" download>subject_summary_clean.csv</a></p><div class="blk"><div class="bh"><span class="lab">Python</span><button type="button" data-i="4">Copy</button></div><div class="code"><pre id="c4">import pandas as pd
 
 df = pd.read_csv(&quot;subject_summary_clean.csv&quot;)
 
@@ -161,7 +161,7 @@ df[&quot;performance_level&quot;] = df[&quot;pass_percentage&quot;].apply(
 )
 
 print(df[[&quot;subject_name&quot;, &quot;pass_percentage&quot;,
-          &quot;performance_level&quot;]].to_string(index=False))</pre></div></div></div><div class="qq" id="s3-q2"><div class="qh"><span class="qn">Question 2</span><span class="tag">Same as Q12</span></div><p class="q">Write a Python/Pandas ETL pipeline that extracts data from a CSV file, handles missing values, removes duplicate records, and saves the cleaned data to a new CSV file.</p><div class="blk"><div class="bh"><span class="lab">Python</span><button type="button" data-i="5">Copy</button></div><div class="code"><pre id="c5">import pandas as pd
+          &quot;performance_level&quot;]].to_string(index=False))</pre></div></div></div><div class="qq" id="s3-q2"><div class="qh"><span class="qn">Question 2</span><span class="tag">Same as Q12</span></div><p class="q">Write a Python/Pandas ETL pipeline that extracts data from a CSV file, handles missing values, removes duplicate records, and saves the cleaned data to a new CSV file.</p><p class="ds">Dataset: <a href="data/dataset.csv" download>dataset.csv</a></p><div class="blk"><div class="bh"><span class="lab">Python</span><button type="button" data-i="5">Copy</button></div><div class="code"><pre id="c5">import pandas as pd
 
 df = pd.read_csv(&quot;dataset.csv&quot;)
 print(&quot;Extracted data shape:&quot;, df.shape)
@@ -184,7 +184,7 @@ print(&quot;Duplicate records after cleaning:&quot;, df.duplicated().sum())
 df.to_csv(&quot;cleaned_dataset.csv&quot;, index=False)
 print(&quot;\nCleaned data shape:&quot;, df.shape)
 print(&quot;Cleaned data saved to cleaned_dataset.csv&quot;)</pre></div></div></div></section>
-<section id="s4"><div class="head"><h2>Set 4</h2></div><div class="qq" id="s4-q1"><div class="qh"><span class="qn">Question 1</span><span class="tag">Same as Q8</span></div><p class="q">Create a bar chart of subject-wise pass percentage using Matplotlib. Add a title, axis labels, and readable subject labels.</p><div class="blk"><div class="bh"><span class="lab">Python</span><button type="button" data-i="6">Copy</button></div><div class="code"><pre id="c6">import pandas as pd
+<section id="s4"><div class="head"><h2>Set 4</h2></div><div class="qq" id="s4-q1"><div class="qh"><span class="qn">Question 1</span><span class="tag">Same as Q8</span></div><p class="q">Create a bar chart of subject-wise pass percentage using Matplotlib. Add a title, axis labels, and readable subject labels.</p><p class="ds">Dataset: <a href="data/subject_summary_clean.csv" download>subject_summary_clean.csv</a></p><div class="blk"><div class="bh"><span class="lab">Python</span><button type="button" data-i="6">Copy</button></div><div class="code"><pre id="c6">import pandas as pd
 
 df = pd.read_csv(&quot;subject_summary_clean.csv&quot;)
 import matplotlib.pyplot as plt
@@ -226,7 +226,7 @@ Access credentials / permissions required
 - LMS / feedback     : API key or form owner access
 All access is read-only, over the campus network / VPN. Student data is
 confidential and is used only for academic analysis.</pre></div></div></div></section>
-<section id="s5"><div class="head"><h2>Set 5</h2></div><div class="qq" id="s5-q1"><div class="qh"><span class="qn">Question 1</span><span class="tag">Same as Q5</span></div><p class="q">Display subject-wise pass percentage, total failures, and absentees using subject_summary_clean.csv.</p><div class="blk"><div class="bh"><span class="lab">Python</span><button type="button" data-i="8">Copy</button></div><div class="code"><pre id="c8">import pandas as pd
+<section id="s5"><div class="head"><h2>Set 5</h2></div><div class="qq" id="s5-q1"><div class="qh"><span class="qn">Question 1</span><span class="tag">Same as Q5</span></div><p class="q">Display subject-wise pass percentage, total failures, and absentees using subject_summary_clean.csv.</p><p class="ds">Dataset: <a href="data/subject_summary_clean.csv" download>subject_summary_clean.csv</a></p><div class="blk"><div class="bh"><span class="lab">Python</span><button type="button" data-i="8">Copy</button></div><div class="code"><pre id="c8">import pandas as pd
 
 df = pd.read_csv(&quot;subject_summary_clean.csv&quot;)
 
@@ -292,7 +292,7 @@ Monitoring              Python logging                  Record execution and err
   results and the subjects that need intervention.
 - Orchestration &amp; monitoring: Airflow runs the steps in order and retries
   failures. Logging records each run. Access control protects student data.</pre></div></div></div></section>
-<section id="s6"><div class="head"><h2>Set 6</h2></div><div class="qq" id="s6-q1"><div class="qh"><span class="qn">Question 1</span><span class="tag">Same as Q7</span></div><p class="q">Create an academic_risk column that is True when pass_percentage &lt; 75 or total_failures &gt; 0. Display the subjects requiring attention.</p><div class="blk"><div class="bh"><span class="lab">Python</span><button type="button" data-i="12">Copy</button></div><div class="code"><pre id="c12">import pandas as pd
+<section id="s6"><div class="head"><h2>Set 6</h2></div><div class="qq" id="s6-q1"><div class="qh"><span class="qn">Question 1</span><span class="tag">Same as Q7</span></div><p class="q">Create an academic_risk column that is True when pass_percentage &lt; 75 or total_failures &gt; 0. Display the subjects requiring attention.</p><p class="ds">Dataset: <a href="data/subject_summary_clean.csv" download>subject_summary_clean.csv</a></p><div class="blk"><div class="bh"><span class="lab">Python</span><button type="button" data-i="12">Copy</button></div><div class="code"><pre id="c12">import pandas as pd
 
 df = pd.read_csv(&quot;subject_summary_clean.csv&quot;)
 
@@ -374,7 +374,7 @@ def run_pipeline(source, destination):
     except Exception as e:
         logging.error(&quot;ETL PIPELINE FAILED: %s&quot;, e)
 
-run_pipeline(&quot;dataset.csv&quot;, &quot;transformed_dataset.csv&quot;)</pre></div></div></div><div class="qq" id="s7-q2"><div class="qh"><span class="qn">Question 2</span><span class="tag new">NEW</span></div><p class="q">Perform data normalization and scaling on suitable numerical attributes in a dataset. Implement an appropriate technique, such as Min-Max normalization or Standardization, and display the transformed results.</p><div class="blk"><div class="bh"><span class="lab">Python</span><button type="button" data-i="15">Copy</button></div><div class="code"><pre id="c15">import pandas as pd
+run_pipeline(&quot;dataset.csv&quot;, &quot;transformed_dataset.csv&quot;)</pre></div></div></div><div class="qq" id="s7-q2"><div class="qh"><span class="qn">Question 2</span><span class="tag new">NEW</span></div><p class="q">Perform data normalization and scaling on suitable numerical attributes in a dataset. Implement an appropriate technique, such as Min-Max normalization or Standardization, and display the transformed results.</p><p class="ds">Dataset: <a href="data/subject_summary_clean.csv" download>subject_summary_clean.csv</a></p><div class="blk"><div class="bh"><span class="lab">Python</span><button type="button" data-i="15">Copy</button></div><div class="code"><pre id="c15">import pandas as pd
 from sklearn.preprocessing import MinMaxScaler, StandardScaler
 
 df = pd.read_csv(&quot;subject_summary_clean.csv&quot;)
@@ -444,7 +444,7 @@ print(&quot;Z-score mean:&quot;, zscore.mean().abs().round(2).tolist(),
                     +---------------------------+
 
   Orchestration: Apache Airflow runs steps 1-6 on a schedule.
-  Monitoring: Python logging records each step&#x27;s status and errors.</pre></div></div></div><div class="qq" id="s8-q2"><div class="qh"><span class="qn">Question 2</span><span class="tag new">NEW</span></div><p class="q">Develop a data ingestion script or use an ETL tool to extract data from the identified source systems, transform the data into the required storage format, and load it into the configured storage account. Demonstrate the successful ingestion of the data.</p><div class="blk"><div class="bh"><span class="lab">Python</span><button type="button" data-i="17">Copy</button></div><div class="code"><pre id="c17">import pandas as pd
+  Monitoring: Python logging records each step&#x27;s status and errors.</pre></div></div></div><div class="qq" id="s8-q2"><div class="qh"><span class="qn">Question 2</span><span class="tag new">NEW</span></div><p class="q">Develop a data ingestion script or use an ETL tool to extract data from the identified source systems, transform the data into the required storage format, and load it into the configured storage account. Demonstrate the successful ingestion of the data.</p><p class="ds">Dataset: <a href="data/student_data.csv" download>student_data.csv</a></p><div class="blk"><div class="bh"><span class="lab">Python</span><button type="button" data-i="17">Copy</button></div><div class="code"><pre id="c17">import pandas as pd
 print(&quot;Data Ingestion Started&quot;)
 df = pd.read_csv(&quot;student_data.csv&quot;)
 print(&quot;Data Extracted Successfully&quot;)
@@ -455,7 +455,7 @@ df.to_csv(&quot;student_storage.csv&quot;, index=False)
 print(&quot;Data Loaded Successfully&quot;)
 print(&quot;Data Ingestion Completed Successfully&quot;)
 print(df.head())</pre></div></div></div></section>
-<section id="s9"><div class="head"><h2>Set 9</h2></div><div class="qq" id="s9-q1"><div class="qh"><span class="qn">Question 1</span><span class="tag">Same as Q2</span></div><p class="q">Generate a ydata-profiling report for a CSV dataset. Identify missing values, duplicate records, data types, and other useful data-quality observations from the report.</p><div class="blk"><div class="bh"><span class="lab">Python</span><button type="button" data-i="18">Copy</button></div><div class="code"><pre id="c18">!pip install -q ydata-profiling
+<section id="s9"><div class="head"><h2>Set 9</h2></div><div class="qq" id="s9-q1"><div class="qh"><span class="qn">Question 1</span><span class="tag">Same as Q2</span></div><p class="q">Generate a ydata-profiling report for a CSV dataset. Identify missing values, duplicate records, data types, and other useful data-quality observations from the report.</p><p class="ds">Dataset: <a href="data/dataset.csv" download>dataset.csv</a></p><div class="blk"><div class="bh"><span class="lab">Python</span><button type="button" data-i="18">Copy</button></div><div class="code"><pre id="c18">!pip install -q ydata-profiling
 
 import pandas as pd
 from ydata_profiling import ProfileReport
@@ -481,7 +481,7 @@ print(&quot;\nDuplicate Records:&quot;, df.duplicated().sum())
 print(&quot;\nUnique Values per Column:&quot;)
 print(df.nunique())
 print(&quot;\nDescriptive Statistics:&quot;)
-print(df.describe())</pre></div></div></div><div class="qq" id="s9-q2"><div class="qh"><span class="qn">Question 2</span><span class="tag new">NEW</span></div><p class="q">Schedule and automate the data ingestion process for regular updates. Monitor the pipeline execution, record logs, and identify errors or performance issues.</p><div class="blk"><div class="bh"><span class="lab">Python</span><button type="button" data-i="19">Copy</button></div><div class="code"><pre id="c19">!pip install -q schedule
+print(df.describe())</pre></div></div></div><div class="qq" id="s9-q2"><div class="qh"><span class="qn">Question 2</span><span class="tag new">NEW</span></div><p class="q">Schedule and automate the data ingestion process for regular updates. Monitor the pipeline execution, record logs, and identify errors or performance issues.</p><p class="ds">Dataset: <a href="data/dataset.csv" download>dataset.csv</a></p><div class="blk"><div class="bh"><span class="lab">Python</span><button type="button" data-i="19">Copy</button></div><div class="code"><pre id="c19">!pip install -q schedule
 
 import time
 import logging
@@ -518,7 +518,7 @@ while runs &lt; 3:
     schedule.run_pending()
     time.sleep(1)
 print(&quot;Logs saved to ingestion.log&quot;)</pre></div></div></div></section>
-<section id="s10"><div class="head"><h2>Set 10</h2></div><div class="qq" id="s10-q1"><div class="qh"><span class="qn">Question 1</span><span class="tag new">NEW</span></div><p class="q">Apply business rules to a dataset and derive new columns required for analysis. Document the transformation logic, execute the transformations, and save the resulting analysis-ready dataset.</p><div class="blk"><div class="bh"><span class="lab">Transformation Logic</span><button type="button" data-i="20">Copy</button></div><div class="code"><pre id="c20">Rule  New column         Logic
+<section id="s10"><div class="head"><h2>Set 10</h2></div><div class="qq" id="s10-q1"><div class="qh"><span class="qn">Question 1</span><span class="tag new">NEW</span></div><p class="q">Apply business rules to a dataset and derive new columns required for analysis. Document the transformation logic, execute the transformations, and save the resulting analysis-ready dataset.</p><p class="ds">Dataset: <a href="data/student_data.csv" download>student_data.csv</a></p><div class="blk"><div class="bh"><span class="lab">Transformation Logic</span><button type="button" data-i="20">Copy</button></div><div class="code"><pre id="c20">Rule  New column         Logic
 ----  -----------------  ---------------------------------------------
 R1    pass_percentage    marks / total_marks * 100 (2 decimals)
 R2    performance_level  &gt;=90 Excellent, &gt;=75 Good, &gt;=60 Average,
@@ -545,7 +545,7 @@ print(&quot;\nTransformed Data:&quot;)
 print(df.head())
 
 df.to_csv(&quot;analysis_ready_data.csv&quot;, index=False)
-print(&quot;\nAnalysis-ready dataset saved successfully!&quot;)</pre></div></div></div><div class="qq" id="s10-q2"><div class="qh"><span class="qn">Question 2</span><span class="tag">Same as Q12</span></div><p class="q">Write a Python/Pandas ETL pipeline that extracts data from a CSV file, handles missing values, removes duplicate records, and saves the cleaned data to a new CSV file.</p><div class="blk"><div class="bh"><span class="lab">Python</span><button type="button" data-i="22">Copy</button></div><div class="code"><pre id="c22">import pandas as pd
+print(&quot;\nAnalysis-ready dataset saved successfully!&quot;)</pre></div></div></div><div class="qq" id="s10-q2"><div class="qh"><span class="qn">Question 2</span><span class="tag">Same as Q12</span></div><p class="q">Write a Python/Pandas ETL pipeline that extracts data from a CSV file, handles missing values, removes duplicate records, and saves the cleaned data to a new CSV file.</p><p class="ds">Dataset: <a href="data/dataset.csv" download>dataset.csv</a></p><div class="blk"><div class="bh"><span class="lab">Python</span><button type="button" data-i="22">Copy</button></div><div class="code"><pre id="c22">import pandas as pd
 
 df = pd.read_csv(&quot;dataset.csv&quot;)
 print(&quot;Extracted data shape:&quot;, df.shape)
@@ -568,7 +568,7 @@ print(&quot;Duplicate records after cleaning:&quot;, df.duplicated().sum())
 df.to_csv(&quot;cleaned_dataset.csv&quot;, index=False)
 print(&quot;\nCleaned data shape:&quot;, df.shape)
 print(&quot;Cleaned data saved to cleaned_dataset.csv&quot;)</pre></div></div></div></section>
-<section id="s11"><div class="head"><h2>Set 11</h2></div><div class="qq" id="s11-q1"><div class="qh"><span class="qn">Question 1</span><span class="tag">Same as Q1</span></div><p class="q">Load a CSV dataset using Pandas. Display its shape, column names, data types, missing values, and duplicate count. Generate and save a ydata-profiling HTML report.</p><div class="blk"><div class="bh"><span class="lab">Python</span><button type="button" data-i="23">Copy</button></div><div class="code"><pre id="c23">!pip install -q ydata-profiling
+<section id="s11"><div class="head"><h2>Set 11</h2></div><div class="qq" id="s11-q1"><div class="qh"><span class="qn">Question 1</span><span class="tag">Same as Q1</span></div><p class="q">Load a CSV dataset using Pandas. Display its shape, column names, data types, missing values, and duplicate count. Generate and save a ydata-profiling HTML report.</p><p class="ds">Dataset: <a href="data/dataset.csv" download>dataset.csv</a></p><div class="blk"><div class="bh"><span class="lab">Python</span><button type="button" data-i="23">Copy</button></div><div class="code"><pre id="c23">!pip install -q ydata-profiling
 
 import pandas as pd
 from ydata_profiling import ProfileReport
@@ -590,7 +590,7 @@ profile = ProfileReport(
     explorative=True
 )
 profile.to_file(&quot;data_profiling_report.html&quot;)
-print(&quot;\nReport saved as data_profiling_report.html&quot;)</pre></div></div></div><div class="qq" id="s11-q2"><div class="qh"><span class="qn">Question 2</span><span class="tag">Same as Q4</span></div><p class="q">Using subject_summary_clean.csv, calculate the average pass percentage, total failures, and total absentees. Display the results.</p><div class="blk"><div class="bh"><span class="lab">Python</span><button type="button" data-i="24">Copy</button></div><div class="code"><pre id="c24">import pandas as pd
+print(&quot;\nReport saved as data_profiling_report.html&quot;)</pre></div></div></div><div class="qq" id="s11-q2"><div class="qh"><span class="qn">Question 2</span><span class="tag">Same as Q4</span></div><p class="q">Using subject_summary_clean.csv, calculate the average pass percentage, total failures, and total absentees. Display the results.</p><p class="ds">Dataset: <a href="data/subject_summary_clean.csv" download>subject_summary_clean.csv</a></p><div class="blk"><div class="bh"><span class="lab">Python</span><button type="button" data-i="24">Copy</button></div><div class="code"><pre id="c24">import pandas as pd
 
 df = pd.read_csv(&quot;subject_summary_clean.csv&quot;)
 
@@ -607,7 +607,7 @@ print(&quot;\nOverall Average Pass Percentage:&quot;,
       round(overall_pass_percentage, 2))
 print(&quot;Total Failures:&quot;, total_failures)
 print(&quot;Total Absentees:&quot;, total_absent)</pre></div></div></div></section>
-<section id="s12"><div class="head"><h2>Set 12</h2></div><div class="qq" id="s12-q1"><div class="qh"><span class="qn">Question 1</span><span class="tag">Lab Task 1 program</span></div><p class="q">Perform data profiling on a given CSV file using ydata-profiling. Save the profiling report as an HTML file.</p><div class="blk"><div class="bh"><span class="lab">Python</span><button type="button" data-i="25">Copy</button></div><div class="code"><pre id="c25">!pip install -q ydata-profiling
+<section id="s12"><div class="head"><h2>Set 12</h2></div><div class="qq" id="s12-q1"><div class="qh"><span class="qn">Question 1</span><span class="tag">Lab Task 1 program</span></div><p class="q">Perform data profiling on a given CSV file using ydata-profiling. Save the profiling report as an HTML file.</p><p class="ds">Dataset: <a href="data/dataset.csv" download>dataset.csv</a></p><div class="blk"><div class="bh"><span class="lab">Python</span><button type="button" data-i="25">Copy</button></div><div class="code"><pre id="c25">!pip install -q ydata-profiling
 
 import pandas as pd
 from ydata_profiling import ProfileReport
@@ -658,7 +658,7 @@ profile.to_file(&quot;data_profiling_report.html&quot;)</pre></div></div></div><
 
  Data flows from source systems to ingestion, processing,
  storage, and analytics.</pre></div></div></div></section>
-<section id="s13"><div class="head"><h2>Set 13</h2></div><div class="qq" id="s13-q1"><div class="qh"><span class="qn">Question 1</span><span class="tag">Same as Q3</span></div><p class="q">Load a CSV dataset with Pandas and inspect its first five rows, dimensions, and data types.</p><div class="blk"><div class="bh"><span class="lab">Python</span><button type="button" data-i="27">Copy</button></div><div class="code"><pre id="c27">import pandas as pd
+<section id="s13"><div class="head"><h2>Set 13</h2></div><div class="qq" id="s13-q1"><div class="qh"><span class="qn">Question 1</span><span class="tag">Same as Q3</span></div><p class="q">Load a CSV dataset with Pandas and inspect its first five rows, dimensions, and data types.</p><p class="ds">Dataset: <a href="data/dataset.csv" download>dataset.csv</a></p><div class="blk"><div class="bh"><span class="lab">Python</span><button type="button" data-i="27">Copy</button></div><div class="code"><pre id="c27">import pandas as pd
 
 df = pd.read_csv(&quot;dataset.csv&quot;)
 
@@ -676,7 +676,7 @@ print(&quot;\nSummary Information:&quot;)
 df.info()
 
 print(&quot;\nStatistical Summary:&quot;)
-print(df.describe())</pre></div></div></div><div class="qq" id="s13-q2"><div class="qh"><span class="qn">Question 2</span><span class="tag">Same as Q12</span></div><p class="q">Create a basic ETL pipeline in Python: extract data from a CSV file, clean missing and duplicate records, and save the cleaned data to a new CSV file.</p><div class="blk"><div class="bh"><span class="lab">Python</span><button type="button" data-i="28">Copy</button></div><div class="code"><pre id="c28">import pandas as pd
+print(df.describe())</pre></div></div></div><div class="qq" id="s13-q2"><div class="qh"><span class="qn">Question 2</span><span class="tag">Same as Q12</span></div><p class="q">Create a basic ETL pipeline in Python: extract data from a CSV file, clean missing and duplicate records, and save the cleaned data to a new CSV file.</p><p class="ds">Dataset: <a href="data/dataset.csv" download>dataset.csv</a></p><div class="blk"><div class="bh"><span class="lab">Python</span><button type="button" data-i="28">Copy</button></div><div class="code"><pre id="c28">import pandas as pd
 
 df = pd.read_csv(&quot;dataset.csv&quot;)
 print(&quot;Extracted data shape:&quot;, df.shape)
@@ -699,7 +699,7 @@ print(&quot;Duplicate records after cleaning:&quot;, df.duplicated().sum())
 df.to_csv(&quot;cleaned_dataset.csv&quot;, index=False)
 print(&quot;\nCleaned data shape:&quot;, df.shape)
 print(&quot;Cleaned data saved to cleaned_dataset.csv&quot;)</pre></div></div></div></section>
-<section id="s14"><div class="head"><h2>Set 14</h2></div><div class="qq" id="s14-q1"><div class="qh"><span class="qn">Question 1</span><span class="tag">Same as Q5</span></div><p class="q">Calculate subject-wise pass percentage, total failures, and absentees using subject_summary_clean.csv.</p><div class="blk"><div class="bh"><span class="lab">Python</span><button type="button" data-i="29">Copy</button></div><div class="code"><pre id="c29">import pandas as pd
+<section id="s14"><div class="head"><h2>Set 14</h2></div><div class="qq" id="s14-q1"><div class="qh"><span class="qn">Question 1</span><span class="tag">Same as Q5</span></div><p class="q">Calculate subject-wise pass percentage, total failures, and absentees using subject_summary_clean.csv.</p><p class="ds">Dataset: <a href="data/subject_summary_clean.csv" download>subject_summary_clean.csv</a></p><div class="blk"><div class="bh"><span class="lab">Python</span><button type="button" data-i="29">Copy</button></div><div class="code"><pre id="c29">import pandas as pd
 
 df = pd.read_csv(&quot;subject_summary_clean.csv&quot;)
 
@@ -754,7 +754,7 @@ Workflow orchestration  Apache Airflow                  Schedule and manage task
 Data analysis           SQL                             Query and analyze data
 Visualization           Power BI or Tableau             Reports and dashboards
 Monitoring              Python logging                  Record execution and errors</pre></div></div></div></section>
-<section id="s15"><div class="head"><h2>Set 15</h2></div><div class="qq" id="s15-q1"><div class="qh"><span class="qn">Question 1</span><span class="tag">Same as Q6</span></div><p class="q">Create a performance_level column using these rules: Excellent (pass percentage &gt;= 90), Good (&gt;= 75), Average (&gt;= 60), and Needs Improvement (&lt; 60). Display the result.</p><div class="blk"><div class="bh"><span class="lab">Python</span><button type="button" data-i="32">Copy</button></div><div class="code"><pre id="c32">import pandas as pd
+<section id="s15"><div class="head"><h2>Set 15</h2></div><div class="qq" id="s15-q1"><div class="qh"><span class="qn">Question 1</span><span class="tag">Same as Q6</span></div><p class="q">Create a performance_level column using these rules: Excellent (pass percentage &gt;= 90), Good (&gt;= 75), Average (&gt;= 60), and Needs Improvement (&lt; 60). Display the result.</p><p class="ds">Dataset: <a href="data/subject_summary_clean.csv" download>subject_summary_clean.csv</a></p><div class="blk"><div class="bh"><span class="lab">Python</span><button type="button" data-i="32">Copy</button></div><div class="code"><pre id="c32">import pandas as pd
 
 df = pd.read_csv(&quot;subject_summary_clean.csv&quot;)
 
@@ -773,7 +773,7 @@ df[&quot;performance_level&quot;] = df[&quot;pass_percentage&quot;].apply(
 )
 
 print(df[[&quot;subject_name&quot;, &quot;pass_percentage&quot;,
-          &quot;performance_level&quot;]].to_string(index=False))</pre></div></div></div><div class="qq" id="s15-q2"><div class="qh"><span class="qn">Question 2</span><span class="tag">Same as Q12</span></div><p class="q">Write a Python/Pandas ETL program to extract a CSV dataset, remove duplicate records, handle missing values, and save the transformed data.</p><div class="blk"><div class="bh"><span class="lab">Python</span><button type="button" data-i="33">Copy</button></div><div class="code"><pre id="c33">import pandas as pd
+          &quot;performance_level&quot;]].to_string(index=False))</pre></div></div></div><div class="qq" id="s15-q2"><div class="qh"><span class="qn">Question 2</span><span class="tag">Same as Q12</span></div><p class="q">Write a Python/Pandas ETL program to extract a CSV dataset, remove duplicate records, handle missing values, and save the transformed data.</p><p class="ds">Dataset: <a href="data/dataset.csv" download>dataset.csv</a></p><div class="blk"><div class="bh"><span class="lab">Python</span><button type="button" data-i="33">Copy</button></div><div class="code"><pre id="c33">import pandas as pd
 
 df = pd.read_csv(&quot;dataset.csv&quot;)
 print(&quot;Extracted data shape:&quot;, df.shape)
@@ -796,7 +796,7 @@ print(&quot;Duplicate records after cleaning:&quot;, df.duplicated().sum())
 df.to_csv(&quot;cleaned_dataset.csv&quot;, index=False)
 print(&quot;\nCleaned data shape:&quot;, df.shape)
 print(&quot;Cleaned data saved to cleaned_dataset.csv&quot;)</pre></div></div></div></section>
-<section id="s16"><div class="head"><h2>Set 16</h2></div><div class="qq" id="s16-q1"><div class="qh"><span class="qn">Question 1</span><span class="tag">Same as Q2</span></div><p class="q">Generate a ydata-profiling report for a CSV dataset and identify missing values, duplicate records, and data types from the report.</p><div class="blk"><div class="bh"><span class="lab">Python</span><button type="button" data-i="34">Copy</button></div><div class="code"><pre id="c34">!pip install -q ydata-profiling
+<section id="s16"><div class="head"><h2>Set 16</h2></div><div class="qq" id="s16-q1"><div class="qh"><span class="qn">Question 1</span><span class="tag">Same as Q2</span></div><p class="q">Generate a ydata-profiling report for a CSV dataset and identify missing values, duplicate records, and data types from the report.</p><p class="ds">Dataset: <a href="data/dataset.csv" download>dataset.csv</a></p><div class="blk"><div class="bh"><span class="lab">Python</span><button type="button" data-i="34">Copy</button></div><div class="code"><pre id="c34">!pip install -q ydata-profiling
 
 import pandas as pd
 from ydata_profiling import ProfileReport
@@ -822,7 +822,7 @@ print(&quot;\nDuplicate Records:&quot;, df.duplicated().sum())
 print(&quot;\nUnique Values per Column:&quot;)
 print(df.nunique())
 print(&quot;\nDescriptive Statistics:&quot;)
-print(df.describe())</pre></div></div></div><div class="qq" id="s16-q2"><div class="qh"><span class="qn">Question 2</span><span class="tag">Same as Q7</span></div><p class="q">Create an academic_risk column that is True when pass_percentage &lt; 75 or total_failures &gt; 0. Display subjects requiring attention.</p><div class="blk"><div class="bh"><span class="lab">Python</span><button type="button" data-i="35">Copy</button></div><div class="code"><pre id="c35">import pandas as pd
+print(df.describe())</pre></div></div></div><div class="qq" id="s16-q2"><div class="qh"><span class="qn">Question 2</span><span class="tag">Same as Q7</span></div><p class="q">Create an academic_risk column that is True when pass_percentage &lt; 75 or total_failures &gt; 0. Display subjects requiring attention.</p><p class="ds">Dataset: <a href="data/subject_summary_clean.csv" download>subject_summary_clean.csv</a></p><div class="blk"><div class="bh"><span class="lab">Python</span><button type="button" data-i="35">Copy</button></div><div class="code"><pre id="c35">import pandas as pd
 
 df = pd.read_csv(&quot;subject_summary_clean.csv&quot;)
 
@@ -891,7 +891,7 @@ print(attention_subjects[
                     +---------------------------+
 
   Orchestration: Apache Airflow runs steps 1-6 on a schedule.
-  Monitoring: Python logging records each step&#x27;s status and errors.</pre></div></div></div><div class="qq" id="s17-q2"><div class="qh"><span class="qn">Question 2</span><span class="tag">Same as Q12</span></div><p class="q">Implement an ETL pipeline using Python/Pandas to extract data from a CSV file, clean it, and load the result into a new CSV file.</p><div class="blk"><div class="bh"><span class="lab">Python</span><button type="button" data-i="37">Copy</button></div><div class="code"><pre id="c37">import pandas as pd
+  Monitoring: Python logging records each step&#x27;s status and errors.</pre></div></div></div><div class="qq" id="s17-q2"><div class="qh"><span class="qn">Question 2</span><span class="tag">Same as Q12</span></div><p class="q">Implement an ETL pipeline using Python/Pandas to extract data from a CSV file, clean it, and load the result into a new CSV file.</p><p class="ds">Dataset: <a href="data/dataset.csv" download>dataset.csv</a></p><div class="blk"><div class="bh"><span class="lab">Python</span><button type="button" data-i="37">Copy</button></div><div class="code"><pre id="c37">import pandas as pd
 
 df = pd.read_csv(&quot;dataset.csv&quot;)
 print(&quot;Extracted data shape:&quot;, df.shape)
@@ -914,7 +914,7 @@ print(&quot;Duplicate records after cleaning:&quot;, df.duplicated().sum())
 df.to_csv(&quot;cleaned_dataset.csv&quot;, index=False)
 print(&quot;\nCleaned data shape:&quot;, df.shape)
 print(&quot;Cleaned data saved to cleaned_dataset.csv&quot;)</pre></div></div></div></section>
-<section id="s18"><div class="head"><h2>Set 18</h2></div><div class="qq" id="s18-q1"><div class="qh"><span class="qn">Question 1</span><span class="tag">Same as Q1</span></div><p class="q">Use Pandas to inspect a CSV dataset and generate an HTML profiling report using ydata-profiling.</p><div class="blk"><div class="bh"><span class="lab">Python</span><button type="button" data-i="38">Copy</button></div><div class="code"><pre id="c38">!pip install -q ydata-profiling
+<section id="s18"><div class="head"><h2>Set 18</h2></div><div class="qq" id="s18-q1"><div class="qh"><span class="qn">Question 1</span><span class="tag">Same as Q1</span></div><p class="q">Use Pandas to inspect a CSV dataset and generate an HTML profiling report using ydata-profiling.</p><p class="ds">Dataset: <a href="data/dataset.csv" download>dataset.csv</a></p><div class="blk"><div class="bh"><span class="lab">Python</span><button type="button" data-i="38">Copy</button></div><div class="code"><pre id="c38">!pip install -q ydata-profiling
 
 import pandas as pd
 from ydata_profiling import ProfileReport
@@ -936,7 +936,7 @@ profile = ProfileReport(
     explorative=True
 )
 profile.to_file(&quot;data_profiling_report.html&quot;)
-print(&quot;\nReport saved as data_profiling_report.html&quot;)</pre></div></div></div><div class="qq" id="s18-q2"><div class="qh"><span class="qn">Question 2</span><span class="tag">Same as Q8</span></div><p class="q">Create a bar chart of subject-wise pass percentage using Matplotlib. Add a title, axis labels, and readable subject labels.</p><div class="blk"><div class="bh"><span class="lab">Python</span><button type="button" data-i="39">Copy</button></div><div class="code"><pre id="c39">import pandas as pd
+print(&quot;\nReport saved as data_profiling_report.html&quot;)</pre></div></div></div><div class="qq" id="s18-q2"><div class="qh"><span class="qn">Question 2</span><span class="tag">Same as Q8</span></div><p class="q">Create a bar chart of subject-wise pass percentage using Matplotlib. Add a title, axis labels, and readable subject labels.</p><p class="ds">Dataset: <a href="data/subject_summary_clean.csv" download>subject_summary_clean.csv</a></p><div class="blk"><div class="bh"><span class="lab">Python</span><button type="button" data-i="39">Copy</button></div><div class="code"><pre id="c39">import pandas as pd
 
 df = pd.read_csv(&quot;subject_summary_clean.csv&quot;)
 import matplotlib.pyplot as plt
@@ -949,7 +949,7 @@ plt.title(&quot;Subject-wise Pass Percentage&quot;)
 plt.xticks(rotation=45, ha=&quot;right&quot;)
 plt.tight_layout()
 plt.show()</pre></div></div></div></section>
-<section id="s19"><div class="head"><h2>Set 19</h2></div><div class="qq" id="s19-q1"><div class="qh"><span class="qn">Question 1</span><span class="tag">Same as Q4</span></div><p class="q">Calculate the overall average pass percentage, total failures, and total absentees from the academic performance dataset.</p><div class="blk"><div class="bh"><span class="lab">Python</span><button type="button" data-i="40">Copy</button></div><div class="code"><pre id="c40">import pandas as pd
+<section id="s19"><div class="head"><h2>Set 19</h2></div><div class="qq" id="s19-q1"><div class="qh"><span class="qn">Question 1</span><span class="tag">Same as Q4</span></div><p class="q">Calculate the overall average pass percentage, total failures, and total absentees from the academic performance dataset.</p><p class="ds">Dataset: <a href="data/subject_summary_clean.csv" download>subject_summary_clean.csv</a></p><div class="blk"><div class="bh"><span class="lab">Python</span><button type="button" data-i="40">Copy</button></div><div class="code"><pre id="c40">import pandas as pd
 
 df = pd.read_csv(&quot;subject_summary_clean.csv&quot;)
 
@@ -1011,7 +1011,7 @@ print(&quot;Total Absentees:&quot;, total_absent)</pre></div></div></div><div cl
 6. Monitoring, Logging &amp; Security: Applies across the pipeline. It records
    execution and errors, controls access, and protects sensitive student data
    with authentication and backups.</pre></div></div></div></section>
-<section id="s20"><div class="head"><h2>Set 20</h2></div><div class="qq" id="s20-q1"><div class="qh"><span class="qn">Question 1</span><span class="tag">Same as Q7</span></div><p class="q">Identify subjects requiring attention where pass_percentage &lt; 75 or total_failures &gt; 0. Display the subject name, pass percentage, and failures.</p><div class="blk"><div class="bh"><span class="lab">Python</span><button type="button" data-i="43">Copy</button></div><div class="code"><pre id="c43">import pandas as pd
+<section id="s20"><div class="head"><h2>Set 20</h2></div><div class="qq" id="s20-q1"><div class="qh"><span class="qn">Question 1</span><span class="tag">Same as Q7</span></div><p class="q">Identify subjects requiring attention where pass_percentage &lt; 75 or total_failures &gt; 0. Display the subject name, pass percentage, and failures.</p><p class="ds">Dataset: <a href="data/subject_summary_clean.csv" download>subject_summary_clean.csv</a></p><div class="blk"><div class="bh"><span class="lab">Python</span><button type="button" data-i="43">Copy</button></div><div class="code"><pre id="c43">import pandas as pd
 
 df = pd.read_csv(&quot;subject_summary_clean.csv&quot;)
 

@@ -1,0 +1,34 @@
+student_id,name,gender,department,semester,attendance_pct,internal_marks,external_marks,total_marks,result
+S001,Aarav,M,CSE,5,71.0,18,43,61,Pass
+S002,Ananya,F,IT,5,60.9,17,41,58,Pass
+S003,Rohan,M,CSE,5,60.3,30,31,61,Pass
+S004,Sneha,F,CSE (DS),5,,27,22,49,Pass
+S005,Karthik,M,IT,5,61.6,27,21,48,Pass
+S006,Divya,F,IT,5,63.0,21,58,79,Pass
+S007,Rahul,M,CSE (DS),5,95.9,,21,,
+S008,Pooja,F,ECE,5,59.9,18,36,54,Pass
+S009,Vikram,M,CSE (AI&ML),5,63.8,17,54,71,Pass
+S010,Keerthi,F,IT,5,80.4,19,24,43,Pass
+S005,Karthik,M,IT,5,61.6,27,21,48,Pass
+S011,Sai,M,CSE,5,80.8,20,41,61,Pass
+S012,Meghana,F,CSE,5,,16,54,70,Pass
+S013,Arjun,M,IT,5,82.8,29,61,90,Pass
+S014,Harika,F,IT,5,75.1,24,47,71,Pass
+S015,Nikhil,M,,5,94.9,25,37,62,Pass
+S016,Lavanya,F,IT,5,89.8,21,23,44,Pass
+S017,Varun,M,ECE,5,70.0,29,39,68,Pass
+S018,Swathi,F,IT,5,69.5,16,25,41,Pass
+S019,Teja,M,ECE,5,74.7,24,27,51,Pass
+S020,Bhavana,F,IT,5,74.9,16,66,82,Pass
+S013,Arjun,M,IT,5,82.8,29,61,90,Pass
+S018,Swathi,F,IT,5,69.5,16,25,41,Pass
+S021,Manish,M,CSE (AI&ML),5,80.9,24,39,63,Pass
+S022,,F,CSE,5,81.8,28,22,50,Pass
+S023,Akhil,M,CSE,5,95.8,29,62,91,Pass
+S024,Nandini,F,IT,5,60.4,23,59,82,Pass
+S025,Kiran,M,ECE,5,97.7,28,36,64,Pass
+S026,Ramya,F,ECE,5,93.5,25,19,44,Pass
+S027,Vamsi,M,CSE,5,72.2,17,49,66,Pass
+S028,Sindhu,F,CSE (DS),5,66.7,23,26,49,Pass
+S029,Praneeth,M,CSE (DS),5,73.9,29,23,52,Pass
+S030,Haritha,F,ECE,5,76.0,22,26,48,Pass

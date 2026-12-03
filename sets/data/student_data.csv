@@ -1,0 +1,22 @@
+student_id,name,department,attendance,marks
+S101,Aarav,CSE (DS),92,95
+S102,Ananya,CSE (DS),88,81
+S103,Rohan,CSE,76,67
+S104,Sneha,CSE (DS),95,91
+S105,Karthik,IT,69,54
+S106,Divya,CSE,84,78
+S103,Rohan,CSE,76,67
+S107,Rahul,ECE,71,62
+S108,Pooja,CSE (DS),,88
+S109,Vikram,CSE,80,73
+S110,Keerthi,IT,90,85
+S111,Sai,ECE,65,48
+S112,Meghana,CSE (DS),93,97
+S113,Arjun,CSE,,59
+S114,Harika,CSE (DS),87,76
+S115,Nikhil,IT,74,61
+S116,Lavanya,CSE,89,83
+S117,Varun,ECE,78,70
+S118,Swathi,CSE (DS),91,90
+S119,Teja,CSE,62,45
+S120,Bhavana,IT,86,79
